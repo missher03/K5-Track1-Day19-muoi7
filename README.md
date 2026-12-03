@@ -26,7 +26,7 @@ Cùng một tình huống cho cả ba phương án: nhóm bốn người chuẩn
 
 Mỗi người tự ghi option phụ trách, quyết định Human–AI mình tham gia và việc hỗ trợ đồng đội sau khi thực hiện.
 
-- **Nguyễn Văn Quốc · 2A202603864** — Chờ thành viên tự điền.
+- **Nguyễn Văn Quốc · 2A202603864** — Phụ trách dựng [Prototype Option A · Bảng xác nhận chung](prototype/option-a/index.html) kèm [ghi chú điều phối](prototype/option-a/facilitator-notes.md) theo cơ chế User-led / không dùng AI (người nhận tự ghi nhận dòng việc, đối chiếu bốn lượt lời họp và dòng của đồng đội, xác nhận read-back, giữ điểm chồng lấn giao diện ở trạng thái “Cần nhóm xác nhận”, hỗ trợ sửa và hoàn tác); tham gia thống nhất Human–AI Decision Table cho Option A.
 - **Đào Hồng Thắng · 2A202604076** — Chờ thành viên tự điền.
 - **Nguyễn Văn Tuấn · 2A202604121** — Chờ thành viên tự điền.
 
@@ -42,6 +42,10 @@ Chưa có dữ liệu kiểm thử ngày 19. Mỗi người có một phiếu ch
 ## 6. AI Support Log
 
 Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng bộ thiết kế ba phương án và dữ liệu mẫu theo bản nhóm đã chốt. [Nhật ký sử dụng AI](ai-support-log.md)
+
+## Tiến độ Chặng 4–5 · Phần Option A
+
+[Prototype Option A](prototype/option-a/index.html) đã đồng bộ bốn lượt lời họp và tình huống Gate 3 chung với B/C: gồm ba trạng thái màn hình, không dùng AI suy luận (`Don't Act`), cho phép thành viên tự ghi dòng việc lên bảng chung, đối chiếu lời họp và dòng của An/Bình, đánh dấu “Cần nhóm xác nhận” cho mục giao diện chưa chốt, sửa trực tiếp, hoàn tác thao tác và hoàn tác xác nhận. Xem thêm [Ghi chú người điều phối Option A](prototype/option-a/facilitator-notes.md).
 
 ## Tiến độ Chặng 4–5 · Phần Option C
 

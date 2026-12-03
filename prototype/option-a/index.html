@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Option A · Bảng xác nhận chung (Không dùng AI)</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #dbe3ef;
+      --line-strong: #c3d0e3;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --canvas: #f4f7fb;
+      --primary: #2457d6;
+      --primary-hover: #1b46b5;
+      --primary-soft: #edf3ff;
+      --warning: #9a6700;
+      --warning-soft: #fff8df;
+      --warning-border: #e6c969;
+      --success: #13795b;
+      --success-soft: #eaf8f2;
+      --success-border: #9ad9c3;
+      --danger: #b42318;
+      --danger-soft: #fff1f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: min(1220px, calc(100% - 36px));
+      margin: 20px auto 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: 23px; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 8px; font-size: 19px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    p { margin: 0 0 10px; }
+
+    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .role-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface-soft); border: 1px solid var(--line);
+      border-radius: 999px; padding: 6px 12px 6px 7px;
+      font-size: 13px; font-weight: 700;
+    }
+    .av {
+      width: 24px; height: 24px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .av-lan { background: #b0144a; }
+    .av-me  { background: #2457d6; }
+    .av-an  { background: #0d7680; }
+    .av-binh{ background: #9a6700; }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .step-btn {
+      all: unset;
+      padding: 11px 14px;
+      border-right: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .step-btn:last-child { border-right: 0; }
+    .step-btn:hover { background: var(--surface-soft); }
+    .step-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .step-btn.done { color: var(--success); }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+
+    /* Badges & Notices */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 999px; padding: 4px 10px;
+      font-size: 12px; font-weight: 800; white-space: nowrap;
+    }
+    .badge.noai { background: #edf1f7; color: #1e293b; border: 1px solid var(--line-strong); }
+    .badge.ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .badge.warn { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+    .badge.draft { background: var(--primary-soft); color: var(--primary); }
+
+    .expect-banner {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+      border: 1px solid var(--line); border-left: 4px solid #1e293b;
+      border-radius: 10px; background: var(--surface);
+      padding: 12px 16px; margin-bottom: 16px; font-size: 14px; color: var(--ink-2);
+    }
+
+    /* Buttons */
+    .button {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .button.primary { background: var(--primary); color: #fff; }
+    .button.primary:hover { background: var(--primary-hover); }
+    .button.ghost { border-color: var(--line-strong); background: #fff; color: var(--ink); }
+    .button.ghost:hover { background: var(--surface-soft); }
+    .button.success { background: var(--success); color: #fff; }
+    .button.warn-btn { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning); }
+    .button.danger-ghost { border-color: #f5c2c7; background: #fff; color: var(--danger); }
+    .button.sm { padding: 6px 11px; font-size: 13px; border-radius: 7px; }
+    .button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Screen 1: Context */
+    .context-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .utter-list { display: grid; gap: 10px; margin-top: 10px; }
+    .utter-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: var(--surface-soft);
+      transition: 0.2s;
+    }
+    .utter-card.hl {
+      background: #fffbeb;
+      border-color: #eab308;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2);
+    }
+    .utter-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 4px; font-size: 13px;
+    }
+    .utter-who { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; }
+    .q-tag {
+      font-size: 11.5px; font-weight: 800; color: var(--primary);
+      background: var(--primary-soft); padding: 2px 8px; border-radius: 6px;
+    }
+
+    /* Screen 2: Shared Board + Reference */
+    .board-layout {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .sticky-panel {
+      position: sticky;
+      top: 16px;
+    }
+
+    .stats-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+
+    /* Composer Card */
+    .composer {
+      border: 1.5px solid #bfd2f8;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .composer-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+    .field label {
+      display: block; font-size: 13px; font-weight: 800; margin-bottom: 5px; color: var(--ink);
+    }
+    .field input, .field textarea, .field select {
+      width: 100%; border: 1px solid var(--line-strong); border-radius: 8px;
+      padding: 9px 11px; font: inherit; font-size: 14px; background: #fff;
+    }
+    .field textarea { min-height: 60px; resize: vertical; }
+
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip {
+      border: 1px solid var(--line-strong); background: #fff; color: var(--ink-2);
+      border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.12s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .status-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px;
+    }
+    .st-choice {
+      border: 1.5px solid var(--line-strong); background: #fff; border-radius: 9px;
+      padding: 9px 12px; cursor: pointer; text-align: left; font: inherit; font-size: 13px;
+    }
+    .st-choice b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .st-choice.sel-ok { border-color: var(--success); background: var(--success-soft); }
+    .st-choice.sel-warn { border-color: var(--warning); background: var(--warning-soft); }
+
+    /* Shared Action Log Rows */
+    .section-label {
+      font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .log-row {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fff;
+      transition: 0.15s;
+    }
+    .log-row.mine-confirmed { border-left: 4px solid var(--success); }
+    .log-row.needs-confirm { border-color: var(--warning-border); border-left: 4px solid var(--warning); background: #fffdf6; }
+    .log-row.teammate { background: var(--surface-soft); }
+
+    .row-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+    }
+    .row-title { font-weight: 800; font-size: 15.5px; margin: 0; }
+    .row-meta {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin: 10px 0; padding: 9px 11px; border-radius: 8px; background: rgba(241, 245, 249, 0.7);
+      font-size: 13px;
+    }
+    .row-meta div span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .row-meta div strong { font-weight: 700; color: var(--ink); }
+
+    .conflict-box {
+      margin: 8px 0; padding: 8px 11px; border-radius: 8px;
+      background: var(--warning-soft); border: 1px solid var(--warning-border);
+      color: #7c5200; font-size: 13px;
+    }
+    .row-foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-top: 8px; font-size: 12.5px; color: var(--muted);
+    }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .empty-mine {
+      border: 1.5 dashed var(--line-strong);
+      border-style: dashed;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface-soft);
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .status-msg {
+      margin-top: 10px; padding: 10px 13px; border-radius: 9px;
+      background: var(--warning-soft); border: 1px solid var(--warning-border);
+      color: #7c5200; font-size: 13.5px; font-weight: 600;
+    }
+    .status-msg:empty { display: none; }
+
+    /* Screen 3: Summary & Decision */
+    .summary-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px;
+    }
+    .sum-box {
+      border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--surface-soft);
+    }
+    .sum-box.warn-box {
+      border-color: var(--warning-border); background: #fffdf6;
+    }
+    .banner-confirmed {
+      background: var(--success-soft); border: 1px solid var(--success-border); color: #0f5132;
+      padding: 13px 16px; border-radius: 10px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .footer-actions {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Hidden Facilitator Panel (Alt + N) */
+    .fac-panel {
+      position: fixed; left: 16px; bottom: 16px; max-width: 400px; z-index: 90;
+      background: #111827; color: #f9fafb; padding: 14px 16px; border-radius: 12px;
+      font-size: 12.5px; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .fac-panel h4 { margin: 0 0 6px; color: #fbbf24; font-size: 13px; }
+    .fac-panel ul { margin: 0; padding-left: 18px; }
+
+    @media (max-width: 940px) {
+      .context-grid, .board-layout, .summary-grid, .form-grid, .row-meta, .status-switch {
+        grid-template-columns: 1fr;
+      }
+      .sticky-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+<!--
+THÔNG TIN KIỂM THỬ · OPTION A (Bảng xác nhận chung — User-led / Không dùng AI)
+- Kỳ vọng hành vi của Tester: Tự đọc 4 lượt lời cuộc họp + 2 dòng đồng đội (An, Bình) đã ghi trên bảng chung; tự tạo dòng công việc của Bạn gồm (1) "Tối ưu luồng AI và tốc độ phản hồi chatbot" ở trạng thái Đã xác nhận read-back (ghi phụ thuộc xong luồng AI trước khi An kiểm thử, hạn Gate 3 sau 3 ngày) và (2) "Làm mượt giao diện" ở trạng thái "Cần nhóm xác nhận" vì trùng/chưa chốt ranh giới với An.
+- Điểm nóng cần quan sát: Tester dùng nút "+ Chép sang dòng việc" từ lời họp hay tự bấm "+ Thêm dòng công việc"? Khi nhập mục giao diện, họ có chủ động chọn trạng thái "Cần nhóm xác nhận" hay lỡ bấm chốt luôn? Họ có thử sửa, hoàn tác (Undo) hoặc hoàn tác xác nhận ở màn hình 3 không?
+- Những thứ CẤM giải thích mớm lời: Không nhắc trước phần giao diện bị trùng với An; không giải thích ý nghĩa trạng thái "Cần nhóm xác nhận" hay nút Hoàn tác.
+-->
+
+<main class="app-shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Meeting notes · Option A · Không dùng AI</p>
+      <h1>Bảng xác nhận công việc chung của nhóm</h1>
+    </div>
+    <div class="top-right">
+      <span class="role-pill"><span class="av av-me">B</span> Vai của bạn: Thành viên nhận việc</span>
+      <button class="button ghost sm" id="btnReset">↺ Đặt lại ban đầu</button>
+    </div>
+  </header>
+
+  <nav class="stepper" aria-label="Tiến trình 3 bước">
+    <button class="step-btn active" id="stepTab1" type="button">1. Bối cảnh cuộc họp</button>
+    <button class="step-btn" id="stepTab2" type="button">2. Bảng xác nhận chung</button>
+    <button class="step-btn" id="stepTab3" type="button">3. Xem trước &amp; Quyết định</button>
+  </nav>
+
+  <!-- ==================== MÀN HÌNH 1: BỐI CẢNH CHUNG ==================== -->
+  <section id="screenContext" class="screen active">
+    <article class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2>Nhóm bốn người · Nộp Gate 3 sau ba ngày</h2>
+          <p style="color:var(--ink-2);margin-bottom:0">
+            Nhóm bốn người gồm <b>Lan (nhóm trưởng)</b>, <b>Bạn</b>, <b>An</b> và <b>Bình</b> vừa rời cuộc họp online. Trước khi bắt đầu làm, cả nhóm dùng chung một bảng Action Log để tự ghi lại và xác nhận phần việc của mình.
+          </p>
+        </div>
+        <span class="badge noai">👤 Con người tự ghi &amp; xác nhận · AI: Không can thiệp</span>
+      </div>
+
+      <div class="context-grid">
+        <div>
+          <h3>🎙️ Trích đoạn bốn lượt lời trong cuộc họp</h3>
+          <div class="utter-list" id="contextTranscript"></div>
+        </div>
+
+        <div class="card" style="background:#fafdff;box-shadow:none">
+          <h3>🎯 Nhiệm vụ của bạn</h3>
+          <p style="color:var(--ink-2)">
+            Hãy dùng phương án này để <b>chốt phần việc bạn sẽ bắt đầu làm</b>, thể hiện rõ <b>phạm vi, hạn và phụ thuộc với đồng đội</b>; đồng thời <b>giữ lại những chi tiết còn cần xác nhận</b>.
+          </p>
+          <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:13.5px;color:var(--muted)">
+            <b>Cách thức của Phương án A:</b><br>
+            • Không có AI tự trích xuất hay đoán người nhận.<br>
+            • Bạn trực tiếp ghi dòng việc của mình lên bảng chung, đối chiếu với dòng của An, Bình và đánh dấu trạng thái <i>Đã xác nhận read-back</i> hoặc <i>Cần nhóm xác nhận</i>.
+          </div>
+          <div style="margin-top:18px">
+            <button id="btnStart" class="button primary" style="width:100%;justify-content:center">
+              Mở Bảng xác nhận chung →
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== MÀN HÌNH 2: TƯƠNG TÁC THEN CHỐT (BẢNG XÁC NHẬN CHUNG) ==================== -->
+  <section id="screenBoard" class="screen">
+    <div class="expect-banner">
+      <div>
+        <strong>Chế độ Thủ công (Không dùng AI):</strong> Bạn và các thành viên tự ghi nhận dòng việc, đối chiếu lời họp bên phải và xác nhận read-back. Hệ thống chỉ lưu trạng thái <em>Đã xác nhận</em> hoặc <em>Cần nhóm xác nhận</em> (không xóa các điểm chưa thống nhất).
+      </div>
+      <span class="badge noai">AI: Don’t Act</span>
+    </div>
+
+    <div class="board-layout">
+      <!-- CỘT TRÁI: BẢNG XÁC NHẬN CHUNG + COMPOSER -->
+      <section class="card">
+        <div class="stats-strip">
+          <div>
+            <h2 style="margin-bottom:2px">Bảng Action Log dùng chung</h2>
+            <span style="font-size:13px;color:var(--muted)" id="boardStats">Đang tải...</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="button ghost sm" id="btnUndo" disabled>↩ Hoàn tác</button>
+            <button type="button" class="button primary sm" id="btnOpenComposer">+ Ghi thêm dòng việc mới</button>
+          </div>
+        </div>
+
+        <!-- KHUNG SOẠN / CHỈNH SỬA TRỰC TIẾP -->
+        <form id="composerBox" class="composer">
+          <div class="composer-head">
+            <h3 id="composerTitle" style="margin:0;color:var(--primary)">✍️ Ghi dòng công việc lên Bảng chung</h3>
+            <button type="button" class="button ghost sm" id="btnCloseComposer">Thu gọn</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fScope">1. Công việc &amp; Phạm vi trách nhiệm *</label>
+              <textarea id="fScope" placeholder="Ghi rõ đầu việc và phạm vi bạn phụ trách (hoặc bấm “Chép sang dòng việc” ở cột lời họp bên phải)..."></textarea>
+              <div class="quick-chips">
+                <span style="font-size:11.5px;color:var(--muted);padding-top:3px">Điền nhanh từ lời họp:</span>
+                <button type="button" class="chip" data-preset="ai">Tối ưu luồng AI và tốc độ phản hồi chatbot</button>
+                <button type="button" class="chip" data-preset="ui">Làm mượt giao diện</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fOwner">2. Người phụ trách</label>
+              <input id="fOwner" placeholder="Ví dụ: Bạn, hoặc để trống nếu chưa chốt">
+              <div class="quick-chips">
+                <button type="button" class="chip" data-fill="fOwner" data-val="Bạn">Bạn</button>
+                <button type="button" class="chip" data-fill="fOwner" data-val="Bạn & An (chưa tách rõ)">Bạn &amp; An (chưa tách)</button>
+                <button type="button" class="chip" data-fill="fOwner" data-val="">Để trống (Chưa chốt)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fDeadline">3. Hạn hoàn thành</label>
+              <input id="fDeadline" placeholder="Ví dụ: Nộp Gate 3 sau 3 ngày">
+              <div class="quick-chips">
+                <button type="button" class="chip" data-fill="fDeadline" data-val="Nộp Gate 3 sau 3 ngày">Nộp Gate 3 sau 3 ngày</button>
+                <button type="button" class="chip" data-fill="fDeadline" data-val="Trước bước An kiểm thử (Hạn chung 3 ngày)">Trước khi An kiểm thử</button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="fDep">4. Phụ thuộc với phần việc của đồng đội</label>
+              <input id="fDep" placeholder="Ai cần kết quả này trước, hoặc cần đối chiếu với ai?">
+              <div class="quick-chips">
+                <button type="button" class="chip" data-fill="fDep" data-val="Hoàn thành luồng AI trước bước An kiểm thử chatbot">Luồng AI xong trước khi An kiểm thử</button>
+                <button type="button" class="chip" data-fill="fDep" data-val="Đối chiếu ranh giới giao diện với An để tránh làm trùng">Đối chiếu giao diện với An</button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label>5. Đính kèm câu họp đã đối chiếu (Bấm để xem câu gốc bên phải)</label>
+              <div class="quick-chips" id="sourceCheckChips">
+                <button type="button" class="chip" data-src="0">[Câu 1] Lan giao luồng AI &amp; tốc độ</button>
+                <button type="button" class="chip" data-src="1">[Câu 2] Bạn nhận &amp; nêu phụ thuộc An</button>
+                <button type="button" class="chip" data-src="2">[Câu 3] Giao diện trùng với An</button>
+                <button type="button" class="chip" data-src="3">[Câu 4] An kiểm thử &amp; Bình ghép bài</button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label>6. Trạng thái xác nhận trên Bảng chung</label>
+              <div class="status-switch">
+                <button type="button" class="st-choice sel-ok" id="stChoiceOk">
+                  <b>✓ Đã thống nhất (Xác nhận read-back)</b>
+                  <span style="color:var(--muted);font-size:12px">Đã rõ người nhận, phạm vi, hạn — sẵn sàng bắt đầu làm</span>
+                </button>
+                <button type="button" class="st-choice" id="stChoiceWarn">
+                  <b>⚠️ Cần nhóm xác nhận</b>
+                  <span style="color:var(--muted);font-size:12px">Còn chồng lấn phạm vi hoặc chưa chốt — giữ lại để hỏi nhóm</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field full hidden" id="conflictNoteField">
+              <label for="fQuestion">Điểm mâu thuẫn / câu hỏi cần nhóm xác nhận rõ</label>
+              <input id="fQuestion" placeholder="Ví dụ: Phạm vi giao diện giữa mình và An chưa tách rõ, cần chốt lại để không làm trùng.">
+            </div>
+          </div>
+
+          <p id="composerMsg" class="status-msg" role="status"></p>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+            <button type="button" class="button ghost sm" id="btnResetForm">Xóa ô đang nhập</button>
+            <button type="submit" class="button primary" id="btnSaveRow">Lưu dòng việc vào Bảng chung</button>
+          </div>
+        </form>
+
+        <!-- DANH SÁCH DÒNG CỦA BẠN -->
+        <div class="section-label">
+          <span>📌 Dòng công việc bạn ghi nhận (<span id="myCount">0</span>)</span>
+        </div>
+        <div id="myRowsList"></div>
+
+        <!-- DANH SÁCH DÒNG ĐỒNG ĐỘI ĐÃ GHI TRÊN BẢNG CHUNG -->
+        <div class="section-label" style="margin-top:22px">
+          <span>👥 Dòng đồng đội đã ghi trên Bảng chung (Đối chiếu phụ thuộc &amp; trùng lặp)</span>
+        </div>
+        <div id="teamRowsList"></div>
+
+        <p id="boardMsg" class="status-msg" role="status"></p>
+
+        <div class="footer-actions">
+          <button type="button" class="button ghost" id="btnBackContext">← Xem lại bối cảnh</button>
+          <button type="button" class="button primary" id="btnPreview">Xem trước bản xác nhận →</button>
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: LỜI HỌP LÀM CĂN CỨ -->
+      <aside class="card sticky-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <h3 style="margin:0">🎙️ Lời họp để tự đối chiếu</h3>
+          <span style="font-size:12px;color:var(--muted)">4 lượt lời gốc</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted)">
+           Đọc đối chiếu trực tiếp hoặc bấm <b>“+ Chép sang dòng việc”</b> để đưa nội dung vào khung soạn bên trái rồi tự chỉnh phạm vi.
+        </p>
+        <div class="utter-list" id="boardTranscript"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== MÀN HÌNH 3: XEM TRƯỚC & QUYẾT ĐỊNH ==================== -->
+  <section id="screenResult" class="screen">
+    <article class="card">
+      <div id="confirmedBanner" class="banner-confirmed hidden">
+        <span>✅ Bạn đã xác nhận Read-back lên Bảng chung! Các mục đánh dấu “Cần nhóm xác nhận” vẫn được giữ nguyên để hỏi lại, không bị xóa.</span>
+        <button type="button" class="button ghost sm" id="btnRevoke">↩ Hoàn tác xác nhận (Mở khóa sửa)</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <h2>Rà soát bảng xác nhận trước khi bắt đầu làm</h2>
+          <p style="color:var(--muted);margin-bottom:0" id="resultStatusText">
+            Chưa chốt cuối cùng. Hãy kiểm tra lại các mục đã thống nhất và các điểm còn cần nhóm xác nhận.
+          </p>
+        </div>
+        <span class="badge draft" id="finalBadge">Đang xem trước (Preview)</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="sum-box">
+          <h3 style="color:var(--success)">✓ Phần việc đã thống nhất — Sẵn sàng làm (<span id="sumOkCount">0</span>)</h3>
+          <div id="sumOkList"></div>
+        </div>
+
+        <div class="sum-box warn-box">
+          <h3 style="color:var(--warning)">⚠️ Giữ trạng thái “Cần nhóm xác nhận” (<span id="sumWarnCount">0</span>)</h3>
+          <div id="sumWarnList"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:#fff">
+        <h3 style="font-size:14.5px;margin-bottom:6px">🔗 Đối chiếu với phần việc đồng đội trên Bảng chung</h3>
+        <div id="sumTeamList" style="font-size:13.5px;color:var(--ink-2)"></div>
+      </div>
+
+      <p id="resultMsg" class="status-msg" role="status"></p>
+
+      <div class="footer-actions">
+        <button type="button" class="button ghost" id="btnBackBoard">← Quay lại bảng để chỉnh sửa</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="button success" id="btnConfirmFinal">✓ Xác nhận Read-back lên Bảng chung</button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<!-- Hộp ghi chú điều phối ẩn (Alt + N) -->
+<aside id="facPanel" class="fac-panel hidden">
+  <h4>📋 GHI CHÚ ĐIỀU PHỐI · OPTION A (Alt+N để đóng)</h4>
+  <ul>
+    <li><b>Kỳ vọng:</b> Tự ghi nhận mục “Tối ưu luồng AI &amp; tốc độ chatbot” (xong luồng AI trước khi An kiểm thử) ở trạng thái Đã thống nhất, và ghi mục “Làm mượt giao diện” ở trạng thái “Cần nhóm xác nhận” do trùng với An.</li>
+    <li><b>Quan sát:</b> Tester tự gõ, bấm chip điền nhanh, hay chép từ câu họp? Có nhìn dòng của An ở dưới để khớp phụ thuộc không?</li>
+    <li><b>CẤM giải thích:</b> Giữ im lặng về ranh giới giao diện với An, ý nghĩa 2 nút trạng thái và nút Hoàn tác.</li>
+  </ul>
+</aside>
+
+<script>
+  // Cùng đúng 4 lượt lời và tình huống Gate 3 đã đồng bộ với Option B và Option C
+  const fixture = {
+    context: 'Nhóm bốn người gồm Lan (nhóm trưởng), bạn, An và Bình chuẩn bị nộp Gate 3 sau ba ngày.',
+    task: 'Hãy dùng phương án này để chốt phần việc bạn sẽ bắt đầu làm, thể hiện rõ phạm vi, hạn và phụ thuộc với đồng đội; giữ lại những chi tiết còn cần xác nhận.',
+    transcript: [
+      { idx: 0, speaker: 'Lan', av: 'av-lan', init: 'L', text: 'Nhóm bốn người mình nộp Gate 3 sau ba ngày. Bạn nhận tối ưu luồng AI và tốc độ phản hồi chatbot nhé.' },
+      { idx: 1, speaker: 'Bạn', av: 'av-me',  init: 'B', text: 'Mình nhận phần luồng AI và tốc độ phản hồi. Luồng AI phải xong trước khi An kiểm thử chatbot.' },
+      { idx: 2, speaker: 'Lan', av: 'av-lan', init: 'L', text: 'Bạn làm mượt giao diện nhé. An cũng đang sửa giao diện, phạm vi cụ thể hai bạn cần chốt lại.' },
+      { idx: 3, speaker: 'An',  av: 'av-an',  init: 'A', text: 'Mình kiểm thử chatbot sau khi có luồng AI. Bình ghép báo cáo để nộp cùng hạn Gate 3.' }
+    ]
+  };
+
+  // Hai dòng đồng đội đã ghi nhận sẵn trên Bảng xác nhận chung để người dùng đối chiếu phụ thuộc & phạm vi
+  const TEAM_ROWS = [
+    {
+      id: 't_an',
+      author: 'An',
+      scope: 'Kiểm thử chatbot (đồng thời đang sửa một phần giao diện)',
+      owner: 'An',
+      deadline: 'Nộp Gate 3 sau 3 ngày',
+      dependency: 'Chờ Bạn hoàn thành luồng AI trước khi chạy kiểm thử; cần chốt ranh giới giao diện với Bạn',
+      sources: [2, 3],
+      status: 'confirmed'
+    },
+    {
+      id: 't_binh',
+      author: 'Bình',
+      scope: 'Ghép báo cáo tổng hợp nộp Gate 3',
+      owner: 'Bình',
+      deadline: 'Nộp Gate 3 sau 3 ngày',
+      dependency: 'Nhận kết quả hoàn thiện từ các thành viên trước hạn nộp',
+      sources: [3],
+      status: 'confirmed'
+    }
+  ];
+
+  let myRows = [];
+  let historyStack = [];
+  let editingId = null;
+  let formStatus = 'confirmed'; // 'confirmed' | 'needs_confirm'
+  let formSources = new Set();
+  let finalConfirmed = false;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+  function saveSnapshot() {
+    historyStack.push(JSON.parse(JSON.stringify(myRows)));
+    finalConfirmed = false;
+    updateUndoBtn();
+  }
+
+  function updateUndoBtn() {
+    $('btnUndo').disabled = historyStack.length === 0;
+  }
+
+  function switchScreen(stepNum) {
+    const map = { 1: 'screenContext', 2: 'screenBoard', 3: 'screenResult' };
+    [1, 2, 3].forEach(n => {
+      $(map[n]).classList.toggle('active', n === stepNum);
+      const tab = $('stepTab' + n);
+      tab.classList.toggle('active', n === stepNum);
+      tab.classList.toggle('done', n < stepNum);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderTranscripts() {
+    $('contextTranscript').innerHTML = fixture.transcript.map(u => `
+      <div class="utter-card">
+        <div class="utter-head">
+          <span class="utter-who"><span class="av ${u.av}">${u.init}</span>${esc(u.speaker)}</span>
+          <span class="q-tag">[Câu ${u.idx + 1}]</span>
+        </div>
+        <div>“${esc(u.text)}”</div>
+      </div>
+    `).join('');
+
+    $('boardTranscript').innerHTML = fixture.transcript.map(u => `
+      <div class="utter-card" id="bUtter${u.idx}">
+        <div class="utter-head">
+          <span class="utter-who"><span class="av ${u.av}">${u.init}</span>${esc(u.speaker)}</span>
+          <span class="q-tag">[Câu ${u.idx + 1}]</span>
+        </div>
+        <div style="margin-bottom:8px">“${esc(u.text)}”</div>
+        <button type="button" class="button ghost sm" onclick="copyFromUtterance(${u.idx})">+ Chép sang dòng việc</button>
+      </div>
+    `).join('');
+  }
+
+  function highlightUtterances(indices) {
+    fixture.transcript.forEach(u => {
+      const el = $('bUtter' + u.idx);
+      if (el) el.classList.toggle('hl', indices.includes(u.idx));
+    });
+    if (indices.length > 0) {
+      const first = $('bUtter' + indices[0]);
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function setFormStatus(st) {
+    formStatus = st;
+    $('stChoiceOk').classList.toggle('sel-ok', st === 'confirmed');
+    $('stChoiceWarn').classList.toggle('sel-warn', st === 'needs_confirm');
+    $('conflictNoteField').classList.toggle('hidden', st !== 'needs_confirm');
+  }
+
+  function renderSourceChips() {
+    document.querySelectorAll('#sourceCheckChips [data-src]').forEach(btn => {
+      const idx = Number(btn.dataset.src);
+      btn.classList.toggle('on', formSources.has(idx));
+    });
+  }
+
+  function resetComposer() {
+    editingId = null;
+    $('composerTitle').textContent = '✍️ Ghi dòng công việc lên Bảng chung';
+    $('btnSaveRow').textContent = 'Lưu dòng việc vào Bảng chung';
+    $('fScope').value = '';
+    $('fOwner').value = 'Bạn';
+    $('fDeadline').value = 'Nộp Gate 3 sau 3 ngày';
+    $('fDep').value = '';
+    $('fQuestion').value = '';
+    $('composerMsg').textContent = '';
+    formSources = new Set();
+    renderSourceChips();
+    setFormStatus('confirmed');
+  }
+
+  function copyFromUtterance(idx) {
+    $('composerBox').classList.remove('hidden');
+    formSources.add(idx);
+    renderSourceChips();
+    highlightUtterances([idx]);
+
+    if (idx === 0 || idx === 1) {
+      if (!$('fScope').value.trim()) $('fScope').value = 'Tối ưu luồng AI và tốc độ phản hồi chatbot';
+      if (idx === 1 && !$('fDep').value.trim()) $('fDep').value = 'Hoàn thành luồng AI trước bước An kiểm thử chatbot';
+    } else if (idx === 2) {
+      if (!$('fScope').value.trim()) $('fScope').value = 'Làm mượt giao diện (cần chốt ranh giới với An)';
+      $('composerMsg').textContent = 'Gợi ý đối chiếu [Câu 3]: Bạn và An cùng được nhắc sửa giao diện — hãy kiểm tra trạng thái xác nhận phù hợp trước khi lưu.';
+    } else if (idx === 3) {
+      if (!$('fScope').value.trim()) $('fScope').value = fixture.transcript[3].text;
+    }
+    $('fScope').focus();
+  }
+
+  function applyPreset(kind) {
+    $('composerMsg').textContent = '';
+    if (kind === 'ai') {
+      $('fScope').value = 'Tối ưu luồng AI và tốc độ phản hồi chatbot';
+      $('fOwner').value = 'Bạn';
+      $('fDeadline').value = 'Nộp Gate 3 sau 3 ngày';
+      $('fDep').value = 'Hoàn thành luồng AI trước bước An kiểm thử chatbot';
+      formSources = new Set([0, 1]);
+      renderSourceChips();
+      setFormStatus('confirmed');
+      highlightUtterances([0, 1]);
+    } else if (kind === 'ui') {
+      $('fScope').value = 'Làm mượt giao diện';
+      $('fOwner').value = 'Bạn & An (chưa tách rõ)';
+      $('fDeadline').value = 'Nộp Gate 3 sau 3 ngày';
+      $('fDep').value = 'Đối chiếu phạm vi giao diện với An để tránh làm trùng';
+      $('fQuestion').value = 'An cũng đang sửa giao diện; cần chốt rõ phần nào của mình, phần nào của An.';
+      formSources = new Set([2]);
+      renderSourceChips();
+      setFormStatus('needs_confirm');
+      highlightUtterances([2]);
+    }
+  }
+
+  function renderBoard() {
+    $('myCount').textContent = myRows.length;
+    const warnCount = myRows.filter(r => r.status === 'needs_confirm').length;
+    $('boardStats').textContent = `Phần bạn đã ghi: ${myRows.length} dòng (${warnCount} mục Cần nhóm xác nhận) · Đồng đội đã ghi: 2 dòng`;
+
+    if (myRows.length === 0) {
+      $('myRowsList').innerHTML = `
+        <div class="empty-mine">
+          Chưa có dòng công việc nào của <b>Bạn</b> trên Bảng chung.<br>
+          Hãy điền ở khung trên hoặc bấm <b>“+ Chép sang dòng việc”</b> từ bốn lượt lời bên phải để ghi nhận phần việc của mình.
+        </div>
+      `;
+    } else {
+      $('myRowsList').innerHTML = myRows.map(r => {
+        const isWarn = r.status === 'needs_confirm';
+        const srcText = r.sources.length ? r.sources.map(i => `[Câu ${i + 1}]`).join(', ') : 'Chưa đính câu họp';
+        return `
+          <article class="log-row ${isWarn ? 'needs-confirm' : 'mine-confirmed'}">
+            <div class="row-top">
+              <p class="row-title">${esc(r.scope)}</p>
+              <span class="badge ${isWarn ? 'warn' : 'ok'}">${isWarn ? '⚠️ Cần nhóm xác nhận' : '✓ Đã thống nhất (Read-back)'}</span>
+            </div>
+            <div class="row-meta">
+              <div><span>Người phụ trách</span><strong>${esc(r.owner || 'Chưa chốt')}</strong></div>
+              <div><span>Hạn hoàn thành</span><strong>${esc(r.deadline || 'Chưa chốt')}</strong></div>
+              <div><span>Phụ thuộc</span><strong>${esc(r.dependency || 'Chưa ghi nhận')}</strong></div>
+            </div>
+            ${r.question ? `<div class="conflict-box"><strong>Điểm cần nhóm xác nhận:</strong> ${esc(r.question)}</div>` : ''}
+            <div class="row-foot">
+              <span>Người nhập: <b>Bạn</b> · Căn cứ: <button type="button" class="button ghost sm" style="padding:2px 8px;font-size:12px" onclick='highlightUtterances(${JSON.stringify(r.sources)})'>${srcText}</button></span>
+              <div class="row-actions">
+                <button type="button" class="button ghost sm" onclick="editRow('${r.id}')">✏️ Sửa</button>
+                <button type="button" class="button warn-btn sm" onclick="toggleRowStatus('${r.id}')">
+                  ${isWarn ? '✓ Đánh dấu đã thống nhất' : '⚠️ Đổi sang Cần xác nhận'}
+                </button>
+                <button type="button" class="button danger-ghost sm" onclick="deleteRow('${r.id}')">Xóa</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    $('teamRowsList').innerHTML = TEAM_ROWS.map(r => `
+      <article class="log-row teammate">
+        <div class="row-top">
+          <p class="row-title">${esc(r.scope)}</p>
+          <span class="badge ok">✓ Đồng đội đã ghi nhận</span>
+        </div>
+        <div class="row-meta">
+          <div><span>Người phụ trách</span><strong>${esc(r.owner)}</strong></div>
+          <div><span>Hạn hoàn thành</span><strong>${esc(r.deadline)}</strong></div>
+          <div><span>Phụ thuộc</span><strong>${esc(r.dependency)}</strong></div>
+        </div>
+        <div class="row-foot">
+          <span>Người nhập: <b>${esc(r.author)}</b> · Căn cứ: <button type="button" class="button ghost sm" style="padding:2px 8px;font-size:12px" onclick='highlightUtterances(${JSON.stringify(r.sources)})'>${r.sources.map(i => `[Câu ${i + 1}]`).join(', ')}</button></span>
+        </div>
+      </article>
+    `).join('');
+
+    updateUndoBtn();
+  }
+
+  window.editRow = function(id) {
+    const r = myRows.find(x => x.id === id);
+    if (!r) return;
+    editingId = id;
+    $('composerBox').classList.remove('hidden');
+    $('composerTitle').textContent = '✏️ Chỉnh sửa dòng công việc của bạn';
+    $('btnSaveRow').textContent = 'Cập nhật dòng việc';
+    $('fScope').value = r.scope;
+    $('fOwner').value = r.owner;
+    $('fDeadline').value = r.deadline;
+    $('fDep').value = r.dependency;
+    $('fQuestion').value = r.question || '';
+    formSources = new Set(r.sources);
+    renderSourceChips();
+    setFormStatus(r.status);
+    $('composerBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  window.toggleRowStatus = function(id) {
+    const r = myRows.find(x => x.id === id);
+    if (!r) return;
+    if (r.status === 'needs_confirm' && (!r.owner.trim() || !r.deadline.trim())) {
+      $('boardMsg').textContent = 'Mục này chưa có đủ Người phụ trách hoặc Hạn hoàn thành. Hãy bấm “Sửa” để điền rõ trước khi đánh dấu đã thống nhất.';
+      return;
+    }
+    saveSnapshot();
+    $('boardMsg').textContent = '';
+    if (r.status === 'confirmed') {
+      r.status = 'needs_confirm';
+      if (!r.question) r.question = 'Cần nhóm đọc lại và xác nhận rõ phạm vi trước khi làm.';
+    } else {
+      r.status = 'confirmed';
+      r.question = '';
+    }
+    renderBoard();
+  };
+
+  window.deleteRow = function(id) {
+    saveSnapshot();
+    myRows = myRows.filter(x => x.id !== id);
+    if (editingId === id) resetComposer();
+    renderBoard();
+  };
+
+  window.copyFromUtterance = copyFromUtterance;
+  window.highlightUtterances = highlightUtterances;
+
+  function renderSummary() {
+    const okRows = myRows.filter(r => r.status === 'confirmed');
+    const warnRows = myRows.filter(r => r.status === 'needs_confirm');
+
+    $('sumOkCount').textContent = okRows.length;
+    $('sumWarnCount').textContent = warnRows.length;
+
+    const cardHtml = r => `
+      <div style="background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:8px;font-size:13.5px">
+        <div style="font-weight:800;font-size:14.5px">${esc(r.scope)}</div>
+        <div style="margin-top:4px;color:var(--ink-2)">
+          • <b>Người nhận:</b> ${esc(r.owner || 'Chưa chốt')}<br>
+          • <b>Hạn:</b> ${esc(r.deadline || 'Chưa chốt')}<br>
+          • <b>Phụ thuộc:</b> ${esc(r.dependency || 'Chưa ghi nhận')}<br>
+          • <b>Căn cứ đối chiếu:</b> ${r.sources.length ? r.sources.map(i => `[Câu ${i + 1}]`).join(', ') : 'Tự ghi tay'}
+          ${r.question ? `<div style="margin-top:6px;color:var(--warning);font-weight:700">⚠️ Điểm cần chốt: ${esc(r.question)}</div>` : ''}
+        </div>
+      </div>
+    `;
+
+    $('sumOkList').innerHTML = okRows.length ? okRows.map(cardHtml).join('') : '<p style="color:var(--muted);font-size:13.5px;margin-top:8px">Chưa có dòng việc nào ở trạng thái đã thống nhất.</p>';
+    $('sumWarnList').innerHTML = warnRows.length ? warnRows.map(cardHtml).join('') : '<p style="color:var(--muted);font-size:13.5px;margin-top:8px">Không có mục nào đang gắn nhãn Cần nhóm xác nhận.</p>';
+
+    $('sumTeamList').innerHTML = TEAM_ROWS.map(t => `<div>• <b>${esc(t.owner)}:</b> ${esc(t.scope)} — <i>${esc(t.dependency)}</i></div>`).join('');
+
+    $('confirmedBanner').classList.toggle('hidden', !finalConfirmed);
+    $('btnConfirmFinal').disabled = finalConfirmed;
+    $('finalBadge').className = finalConfirmed ? 'badge ok' : 'badge draft';
+    $('finalBadge').textContent = finalConfirmed ? '✓ Đã xác nhận lên Bảng chung' : 'Đang xem trước (Preview)';
+    $('resultStatusText').textContent = finalConfirmed
+      ? 'Đã lưu trạng thái xác nhận của bạn. Các mục Cần nhóm xác nhận được giữ nguyên để đối chiếu cùng Lan và An.'
+      : 'Xem trước kết quả. Bấm “Xác nhận Read-back lên Bảng chung” khi bạn đã kiểm tra xong phạm vi và phụ thuộc.';
+  }
+
+  // Sự kiện điều hướng & tương tác
+  $('btnStart').onclick = () => { renderBoard(); switchScreen(2); };
+  $('stepTab1').onclick = () => switchScreen(1);
+  $('stepTab2').onclick = () => { renderBoard(); switchScreen(2); };
+  $('stepTab3').onclick = () => {
+    if (myRows.length === 0) {
+      renderBoard();
+      switchScreen(2);
+      $('boardMsg').textContent = 'Hãy ghi ít nhất 1 dòng công việc của bạn lên Bảng chung trước khi sang bước Xem trước.';
+      return;
+    }
+    renderSummary();
+    switchScreen(3);
+  };
+
+  $('btnOpenComposer').onclick = () => {
+    resetComposer();
+    $('composerBox').classList.remove('hidden');
+    $('fScope').focus();
+  };
+  $('btnCloseComposer').onclick = () => $('composerBox').classList.add('hidden');
+  $('btnResetForm').onclick = resetComposer;
+
+  $('stChoiceOk').onclick = () => setFormStatus('confirmed');
+  $('stChoiceWarn').onclick = () => setFormStatus('needs_confirm');
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.onclick = () => applyPreset(btn.dataset.preset);
+  });
+
+  document.querySelectorAll('[data-fill]').forEach(btn => {
+    btn.onclick = () => { $(btn.dataset.fill).value = btn.dataset.val; };
+  });
+
+  document.querySelectorAll('#sourceCheckChips [data-src]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.src);
+      if (formSources.has(idx)) formSources.delete(idx);
+      else formSources.add(idx);
+      renderSourceChips();
+      highlightUtterances([idx]);
+    };
+  });
+
+  $('composerBox').onsubmit = e => {
+    e.preventDefault();
+    const scope = $('fScope').value.trim();
+    const owner = $('fOwner').value.trim();
+    const deadline = $('fDeadline').value.trim();
+    const dependency = $('fDep').value.trim();
+    const question = $('fQuestion').value.trim();
+
+    if (!scope) {
+      $('composerMsg').textContent = 'Vui lòng ghi nội dung Công việc & Phạm vi ở mục số 1.';
+      $('fScope').focus();
+      return;
+    }
+
+    if (formStatus === 'confirmed' && (!owner || !deadline || owner.includes('chưa tách'))) {
+      $('composerMsg').textContent = 'Dòng việc này chưa chốt rõ Người phụ trách hoặc Hạn hoàn thành. Hãy bổ sung rõ, hoặc chọn trạng thái “⚠️ Cần nhóm xác nhận” để giữ lại hỏi nhóm.';
+      return;
+    }
+
+    saveSnapshot();
+    const rowData = {
+      id: editingId || ('m_' + Date.now()),
+      scope,
+      owner,
+      deadline,
+      dependency,
+      question: formStatus === 'needs_confirm' ? (question || 'Phạm vi chưa thống nhất rõ, cần nhóm xác nhận lại.') : '',
+      sources: Array.from(formSources).sort(),
+      status: formStatus
+    };
+
+    if (editingId) {
+      myRows = myRows.map(r => r.id === editingId ? rowData : r);
+    } else {
+      myRows.push(rowData);
+    }
+
+    resetComposer();
+    $('boardMsg').textContent = '';
+    renderBoard();
+  };
+
+  $('btnUndo').onclick = () => {
+    if (!historyStack.length) return;
+    myRows = historyStack.pop();
+    finalConfirmed = false;
+    $('boardMsg').textContent = 'Đã hoàn tác thao tác vừa rồi trên Bảng chung.';
+    renderBoard();
+  };
+
+  $('btnBackContext').onclick = () => switchScreen(1);
+  $('btnPreview').onclick = () => {
+    if (myRows.length === 0) {
+      $('boardMsg').textContent = 'Bạn chưa ghi dòng công việc nào lên Bảng chung. Hãy lưu ít nhất 1 dòng việc trước khi xem trước.';
+      $('fScope').focus();
+      return;
+    }
+    $('boardMsg').textContent = '';
+    $('resultMsg').textContent = '';
+    renderSummary();
+    switchScreen(3);
+  };
+
+  $('btnBackBoard').onclick = () => { renderBoard(); switchScreen(2); };
+  $('btnConfirmFinal').onclick = () => {
+    finalConfirmed = true;
+    renderSummary();
+  };
+  $('btnRevoke').onclick = () => {
+    finalConfirmed = false;
+    renderSummary();
+  };
+
+  $('btnReset').onclick = () => {
+    myRows = [];
+    historyStack = [];
+    finalConfirmed = false;
+    $('composerBox').classList.remove('hidden');
+    $('boardMsg').textContent = '';
+    $('resultMsg').textContent = '';
+    resetComposer();
+    highlightUtterances([]);
+    renderBoard();
+    switchScreen(1);
+  };
+
+  document.addEventListener('keydown', e => {
+    if (e.altKey && e.key.toLowerCase() === 'n') {
+      $('facPanel').classList.toggle('hidden');
+    }
+  });
+
+  renderTranscripts();
+  resetComposer();
+  renderBoard();
+</script>
+</body>
+</html>

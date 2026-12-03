@@ -7,6 +7,7 @@
 Mỗi thành viên bổ sung lần dùng AI của mình, phần đã dùng và chỉnh sửa cụ thể. Phần đóng góp cá nhân và bài học sau kiểm thử do từng người tự viết.
 
 | Nguyễn Văn Tuấn · 2A202604121 (suy ra từ ngữ cảnh, chờ xác nhận) | Codex | Tái sử dụng CSS và tham khảo prototype C cũ; dựng ba trạng thái Option C, sửa luồng duyệt và phục hồi; cụ thể hóa lời họp giả lập, soạn kịch bản Chặng 5 và ghi chú điều phối. | Chờ thành viên kiểm tra chéo, đồng bộ fixture A/B và ghi các chỉnh sửa thực tế. |
+| Nguyễn Văn Quốc · 2A202603864 | Antigravity | Dựng ba trạng thái cho Prototype Option A (`prototype/option-a/index.html`) và ghi chú điều phối Option A, đồng bộ bốn lượt lời họp và tình huống Gate 3 với Option B và Option C. | Kiểm tra đảm bảo Option A tuân thủ cơ chế không dùng AI (`Don't Act`), bổ sung giữ trạng thái “Cần nhóm xác nhận” khi phạm vi giao diện chồng lấn với An, thêm hoàn tác thao tác và hoàn tác xác nhận. |
 
 B/C đã dùng chung dữ liệu mẫu theo tình huống Gate 3 trong bản options.md nhóm chốt. Phần mô phỏng chạy cục bộ trong trình duyệt; chưa có link triển khai công khai.
 
