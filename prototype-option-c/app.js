@@ -1,5 +1,15 @@
 // Canned output from a synthetic fixture. All state stays in this page.
-const source = window.labFixture.transcript.map(([speaker, text], index) =>
+const fixture = {
+  context: 'Nhóm bốn người gồm Lan (nhóm trưởng), bạn, An và Bình chuẩn bị nộp Gate 3 sau ba ngày.',
+  task: 'Hãy dùng phương án này để chốt phần việc bạn sẽ bắt đầu làm, thể hiện rõ phạm vi, hạn và phụ thuộc với đồng đội; giữ lại những chi tiết còn cần xác nhận.',
+  transcript: [
+    ['Lan', 'Nhóm bốn người mình nộp Gate 3 sau ba ngày. {ME} nhận tối ưu luồng AI và tốc độ phản hồi chatbot nhé.', 'a_v1'],
+    ['ME', 'Mình nhận phần luồng AI và tốc độ phản hồi. Luồng AI phải xong trước khi An kiểm thử chatbot.', 'a_accept'],
+    ['Lan', '{ME} làm mượt giao diện nhé. An cũng đang sửa giao diện, phạm vi cụ thể hai bạn cần chốt lại.', 'a_v2'],
+    ['An', 'Mình kiểm thử chatbot sau khi có luồng AI. Bình ghép báo cáo để nộp cùng hạn Gate 3.', 'a_dependency']
+  ]
+};
+const source = fixture.transcript.map(([speaker, text], index) =>
   `[Câu ${index + 1}] ${speaker === 'ME' ? 'Bạn' : speaker}: ${text.replaceAll('{ME}', 'Bạn')}`);
 const initial = [
   {scope:'Tối ưu luồng AI và tốc độ phản hồi chatbot',owner:'Bạn',deadline:'Nộp Gate 3 sau 3 ngày',dependency:'Hoàn thành luồng AI trước bước An kiểm thử chatbot',question:'',source:[0,1], decision:'pending'},

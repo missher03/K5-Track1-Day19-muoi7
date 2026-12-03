@@ -11,4 +11,4 @@ Mỗi thành viên bổ sung lần dùng AI của mình, phần đã dùng và c
 B/C đã dùng chung dữ liệu mẫu theo tình huống Gate 3 trong bản options.md nhóm chốt. Phần mô phỏng chạy cục bộ trong trình duyệt; chưa có link triển khai công khai.
 
 
-Theo yêu cầu người dùng, Codex đồng bộ dữ liệu và thời điểm tạo thẻ B theo options.md nhóm đã chốt; B/C nạp cùng prototype-data.js. Kịch bản Chặng 5 và link B được cập nhật theo bản nguồn hiện tại. Các bản online cần được triển khai lại để nhận thay đổi.
+Theo yêu cầu người dùng, Codex đồng bộ dữ liệu và thời điểm tạo thẻ B theo options.md nhóm đã chốt; B/C có cùng dữ liệu mẫu được viết trực tiếp trong từng prototype. Kịch bản Chặng 5 và link B được cập nhật theo bản nguồn hiện tại. Các bản online cần được triển khai lại để nhận thay đổi.

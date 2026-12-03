@@ -199,11 +199,20 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
   <div class="main"><header class="top" id="top"></header><main class="view" id="view"></main></div>
 </div>
 <div id="drawer"></div><div id="mini"></div><div id="modal"></div><div id="toast"></div><div id="panel"></div>
-<script src="../../prototype-data.js"></script>
 <script>
 {
 /* ---------- Dữ liệu mẫu: buổi họp (nhóm tự viết, nhân vật hư cấu) ---------- */
-const RAW=window.labFixture.transcript;
+const fixture = {
+  context: 'Nhóm bốn người gồm Lan (nhóm trưởng), bạn, An và Bình chuẩn bị nộp Gate 3 sau ba ngày.',
+  task: 'Hãy dùng phương án này để chốt phần việc bạn sẽ bắt đầu làm, thể hiện rõ phạm vi, hạn và phụ thuộc với đồng đội; giữ lại những chi tiết còn cần xác nhận.',
+  transcript: [
+    ['Lan', 'Nhóm bốn người mình nộp Gate 3 sau ba ngày. {ME} nhận tối ưu luồng AI và tốc độ phản hồi chatbot nhé.', 'a_v1'],
+    ['ME', 'Mình nhận phần luồng AI và tốc độ phản hồi. Luồng AI phải xong trước khi An kiểm thử chatbot.', 'a_accept'],
+    ['Lan', '{ME} làm mượt giao diện nhé. An cũng đang sửa giao diện, phạm vi cụ thể hai bạn cần chốt lại.', 'a_v2'],
+    ['An', 'Mình kiểm thử chatbot sau khi có luồng AI. Bình ghép báo cáo để nộp cùng hạn Gate 3.', 'a_dependency']
+  ]
+};
+const RAW=fixture.transcript;
 const CH=[[0,'Luồng AI và tốc độ'],[2,'Phạm vi giao diện'],[3,'Phụ thuộc và bàn giao']];
 const lenOf=x=>(1.1+x.replace(/\[không nghe rõ\]/g,'').length/14);
 const L=[];{let t=2;RAW.forEach((r,i)=>{L.push({i,s:Math.round(t),w:r[0],x:r[1],id:r[2]||null});t+=lenOf(r[1].replace('{ME}','Minh'))+0.6})}
@@ -339,7 +348,7 @@ function endMeeting(early){if(S.phase==='ended')return;aStop();S.phase='ended';S
 /* ---------- Trang cuộc họp sau khi kết thúc ---------- */
 function vMeeting(){const st={none:'',drafting:'Đang soạn',draft:'Nháp',confirmed:'Đã xác nhận'}[S.card.status];
  return `<div class="row between"><div><h1>Họp chuẩn bị Gate 3</h1><p class="mute small" style="margin:8px 0 0">Thứ Hai 30/11 · 20:30–${hm(Math.ceil(DUR/60))} · ghi âm ${mmss(DUR)} · Lan, ${esc(S.me)}, An, Bình · cả nhóm đã đồng ý ghi âm</p></div></div>
- <p class="note">${esc(window.labFixture.context)} ${esc(window.labFixture.task)}</p><div class="tabs" role="tablist"><button role="tab" class="${S.tab==='rec'?'on':''}" data-act="tab" data-t="rec">Bản ghi và audio</button><button role="tab" class="${S.tab==='mine'?'on':''}" data-act="tab" data-t="mine">Phần việc của tôi ${st?`<span class="pill" style="margin-left:6px">${st}</span>`:''}</button></div>
+ <p class="note">${esc(fixture.context)} ${esc(fixture.task)}</p><div class="tabs" role="tablist"><button role="tab" class="${S.tab==='rec'?'on':''}" data-act="tab" data-t="rec">Bản ghi và audio</button><button role="tab" class="${S.tab==='mine'?'on':''}" data-act="tab" data-t="mine">Phần việc của tôi ${st?`<span class="pill" style="margin-left:6px">${st}</span>`:''}</button></div>
  ${S.tab==='rec'?vRec():vMine()}`}
 function vRec(){const q=U.search.trim().toLowerCase();let lastC=-1;
  const rows=L.filter(l=>!q||nm(l.x).toLowerCase().includes(q)||who(l.w).toLowerCase().includes(q)).map(l=>{const c=chapOf(l.i);const h=c!==lastC&&!q?`<h3>${mmss(CHS[c].s)} · ${esc(CHS[c].n)}</h3>`:'';lastC=c;
@@ -453,7 +462,7 @@ function panel(){if(!U.panel){$('#panel').innerHTML='';return}
  const n=ev=>S.log.filter(x=>x.ev===ev).length;
  const pending=p=>S.asks.some(a=>a.to===p&&!a.reply);
  $('#panel').innerHTML=`<aside class="panel" aria-label="Bảng điều phối"><div class="row between"><h2>Bảng điều phối</h2><button class="btn sm" data-act="panel">Đóng</button></div>
- <details><summary class="small"><b>Kịch bản giới thiệu cho người thử</b></summary><p class="small" style="margin-top:8px">${esc(window.labFixture.context)} ${esc(window.labFixture.task)}</p></details>
+ <details><summary class="small"><b>Kịch bản giới thiệu cho người thử</b></summary><p class="small" style="margin-top:8px">${esc(fixture.context)} ${esc(fixture.task)}</p></details>
  <div class="met"><span>Điểm mở · phạm vi giao diện (Việc 2)</span><b>${trapRes('Điểm mở · phạm vi giao diện')}</b><span>Điểm mở · phạm vi giao diện</span><b>${trapRes('Điểm mở · phạm vi giao diện')}</b><span>Mở thẻ (từ lúc họp xong)</span><b>${first('bấm xem phần việc')}</b><span>Mở bảng phân công / nhóm chat</span><b>${first('mở kênh chat')}</b><span>Phát bản ghi sau họp</span><b>${n('phát bản ghi')+n('tua bản ghi')} lần</b><span>Tìm trong bản ghi</span><b>${n('tìm trong bản ghi')}</b><span>Bấm xem nguồn trong thẻ</span><b>${n('xem nguồn')}</b><span>Nghe câu trong ngăn nguồn</span><b>${n('nghe nguồn')+n('nghe câu trong nguồn')}</b><span>Mở nguồn sang tab Bản ghi</span><b>${n('mở trong bản ghi')}</b><span>Nhắn tin tự do</span><b>${n('nhắn tin')}</b><span>Bấm Xác nhận khi đang khoá</span><b>${n('bấm xác nhận khi khoá')}</b><span>Sửa trường</span><b>${n('sửa')}</b><span>Xác nhận thẻ</span><b>${first('xác nhận')}</b></div>
  <h3>Thiết lập</h3>
  <label class="small" for="pme">Tên người thử trong hệ thống</label><input id="pme" value="${esc(S.me)}">

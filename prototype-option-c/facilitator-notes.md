@@ -4,15 +4,15 @@ Tài liệu dành cho người điều phối, đọc riêng trước phiên th�
 
 ## Cách mở
 
-Mở [index.html](index.html) bằng trình duyệt. HTML, CSS và JavaScript chạy từ repo đầy đủ; giữ tệp prototype-data.js ở thư mục cha. Trạng thái tồn tại trong trang hiện tại; tải lại hoặc đặt lại đưa về ban đầu. Phản hồi AI được dựng sẵn từ dữ liệu mẫu.
+Mở [index.html](index.html) bằng trình duyệt. HTML, CSS và JavaScript chạy trực tiếp từ thư mục Option C. Trạng thái tồn tại trong trang hiện tại; tải lại hoặc đặt lại đưa về ban đầu. Phản hồi AI được dựng sẵn từ dữ liệu mẫu.
 
 ## Bối cảnh chung cho A/B/C
 
 Nhóm bốn người gồm bạn, An, Bình và Lan (nhóm trưởng). Nộp Gate 3 sau ba ngày. Dữ liệu giả lập triển khai từ tình huống nhóm đã chốt, với các lượt lời sau.
 
-Bốn lượt lời được giữ trong [prototype-data.js](../prototype-data.js). B/C cùng đọc trực tiếp tệp này, người dùng xem cùng nội dung trước khi quyết định.
+Bốn lượt lời được viết trực tiếp trong mã nguồn B và C. Người dùng xem cùng nội dung trước khi quyết định.
 
-Các lượt lời, tên giả và mốc thời gian được cụ thể hóa để làm prototype. B và C cùng nạp lời họp từ tệp prototype-data.js. A cần dùng cùng dữ liệu này khi dựng.
+Các lượt lời, tên giả và mốc thời gian được cụ thể hóa để làm prototype. B và C giữ cùng lời họp ngay trong từng prototype. A cần dùng cùng dữ liệu này khi dựng.
 
 ## Kỳ vọng hành vi
 
@@ -36,4 +36,4 @@ Ba trạng thái lần lượt là bối cảnh, đề xuất và quyết địn
 
 Link chia sẻ công khai và lượt kiểm tra chéo với đồng đội cần bổ sung trước phiên thử.
 
-B và C cùng dùng bốn lượt lời trong prototype-data.js. Các mốc thời gian hiển thị của B là mô phỏng phát lời họp; C dùng số thứ tự câu.
+B và C dùng cùng bốn lượt lời ngay trong từng prototype. Các mốc thời gian hiển thị của B là mô phỏng phát lời họp; C dùng số thứ tự câu.

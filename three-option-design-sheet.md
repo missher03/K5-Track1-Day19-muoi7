@@ -163,4 +163,4 @@ Ba prototype không triển khai ghi nhớ sở thích hoặc học hỏi từ p
 
 ## Dữ liệu triển khai Chặng 4
 
-B và C nạp cùng bốn lượt lời ở [prototype-data.js](prototype-data.js). Lan là nhóm trưởng, An kiểm thử chatbot, Bình ghép báo cáo. Phạm vi giao diện giữa người thử và An còn mở; mọi phương án dùng hạn Gate 3 sau ba ngày. A cần kế thừa cùng bối cảnh, nhiệm vụ và lời họp khi dựng.
+B và C dùng cùng bốn lượt lời, được viết trực tiếp trong từng prototype. Lan là nhóm trưởng, An kiểm thử chatbot, Bình ghép báo cáo. Phạm vi giao diện giữa người thử và An còn mở; mọi phương án dùng hạn Gate 3 sau ba ngày. A cần kế thừa cùng bối cảnh, nhiệm vụ và lời họp khi dựng.

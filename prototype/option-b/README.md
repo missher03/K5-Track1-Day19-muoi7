@@ -1,8 +1,8 @@
-﻿# Prototype Option B · Personal Action Card
+# Prototype Option B · Personal Action Card
 
 Người dựng bản đầu là Đào Hồng Thắng · 2A202604076. Theo yêu cầu người dùng, Codex đồng bộ dữ liệu và trigger với bản ba option nhóm đã chốt.
 
-Mở [index.html](index.html) từ repo đầy đủ. Tệp này cần [dữ liệu mẫu chung](../../prototype-data.js), giống Option C.
+Mở [index.html](index.html) trực tiếp trong trình duyệt. Dữ liệu mẫu được viết ngay trong prototype.
 
 ## Luồng thử
 

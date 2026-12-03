@@ -52,4 +52,4 @@ Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng
 Chờ link công khai bản đã đồng bộ, prototype A và kiểm tra chéo thực tế trước khi đánh giá Gate 4. Dữ liệu Chặng 6 sẽ được từng thành viên tự ghi sau phiên thử.
 
 
-B và C cùng dùng bốn lượt lời trong [dữ liệu mẫu chung](prototype-data.js). Giữ tình huống Gate 3 sau ba ngày và mục giao diện còn cần nhóm xác nhận. B tạo thẻ cá nhân ngay sau họp; C tạo đề xuất toàn nhóm.
+B và C dùng cùng bốn lượt lời, được viết trực tiếp trong từng prototype. Giữ tình huống Gate 3 sau ba ngày và mục giao diện còn cần nhóm xác nhận. B tạo thẻ cá nhân ngay sau họp; C tạo đề xuất toàn nhóm.
