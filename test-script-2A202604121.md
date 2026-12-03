@@ -5,7 +5,7 @@ Người điều phối dự kiến là Tuấn theo ngữ cảnh cuộc trao đ�
 ## Chuẩn bị trước phiên
 
 - Mở ba link trong [prototype-link.md](prototype-link.md), thử reset riêng từng option. A/B chờ đồng đội bổ sung.
-- Dùng cùng bối cảnh, lời họp, nhiệm vụ, kiểu chữ và phong cách giao diện. Bản lời họp chung được ghi ở [ghi chú Option C](prototype-option-c/facilitator-notes.md); B/C có cùng dữ liệu mẫu được viết trực tiếp trong từng prototype; A cần kế thừa cùng dữ liệu trước khi thử so sánh.
+- Dùng cùng bối cảnh, lời họp, nhiệm vụ, kiểu chữ và phong cách giao diện. Bản lời họp chung được ghi ở [ghi chú Option C](prototype/option-c/facilitator-notes.md); B/C có cùng dữ liệu mẫu được viết trực tiếp trong từng prototype; A cần kế thừa cùng dữ liệu trước khi thử so sánh.
 - Chừa đồng hồ và phiếu ghi trên máy hoặc giấy riêng cho người điều phối. Người thử giữ chuột và bàn phím.
 - Dự kiến thứ tự C/A/B cho phiên Tuấn để luân phiên với A/B/C và B/C/A của hai phiên còn lại; nhóm xác nhận lịch này trước khi bắt đầu.
 
