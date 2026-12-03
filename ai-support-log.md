@@ -1,4 +1,4 @@
-﻿# Nhật ký hỗ trợ AI · Ngày 19
+# Nhật ký hỗ trợ AI · Ngày 19
 
 | Người sử dụng | Công cụ | Việc thực hiện | Phần nhóm tự kiểm tra hoặc sửa |
 | --- | --- | --- | --- |
@@ -8,4 +8,7 @@ Mỗi thành viên bổ sung lần dùng AI của mình, phần đã dùng và c
 
 | Nguyễn Văn Tuấn · 2A202604121 (suy ra từ ngữ cảnh, chờ xác nhận) | Codex | Tái sử dụng CSS và tham khảo prototype C cũ; dựng ba trạng thái Option C, sửa luồng duyệt và phục hồi; cụ thể hóa lời họp giả lập, soạn kịch bản Chặng 5 và ghi chú điều phối. | Chờ thành viên kiểm tra chéo, đồng bộ fixture A/B và ghi các chỉnh sửa thực tế. |
 
-Lời họp giả lập của Option C cần được nhóm thống nhất trước khi dùng chung. Phần mô phỏng chạy cục bộ trong trình duyệt; chưa có link triển khai công khai.
+B/C đã dùng chung dữ liệu mẫu theo tình huống Gate 3 trong bản options.md nhóm chốt. Phần mô phỏng chạy cục bộ trong trình duyệt; chưa có link triển khai công khai.
+
+
+Theo yêu cầu người dùng, Codex đồng bộ dữ liệu và thời điểm tạo thẻ B theo options.md nhóm đã chốt; B/C nạp cùng prototype-data.js. Kịch bản Chặng 5 và link B được cập nhật theo bản nguồn hiện tại. Các bản online cần được triển khai lại để nhận thay đổi.

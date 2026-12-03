@@ -1,4 +1,4 @@
-﻿# Lab ngày 19 · Nhóm muoi7
+# Lab ngày 19 · Nhóm muoi7
 
 ## 1. Case của nhóm
 
@@ -49,4 +49,7 @@ Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng
 
 [Kịch bản Chặng 5 của Tuấn](test-script-2A202604121.md) chuẩn bị một phiên đủ A/B/C với người đã phỏng vấn ngày 17. Vai người điều phối đang lấy theo ngữ cảnh người dùng là Nguyễn Văn Tuấn; thành viên xác nhận trước phiên thử.
 
-Chờ link công khai, prototype A/B và kiểm tra chéo thực tế trước khi đánh giá Gate 4. Dữ liệu Chặng 6 sẽ được từng thành viên tự ghi sau phiên thử.
+Chờ link công khai bản đã đồng bộ, prototype A và kiểm tra chéo thực tế trước khi đánh giá Gate 4. Dữ liệu Chặng 6 sẽ được từng thành viên tự ghi sau phiên thử.
+
+
+B và C cùng dùng bốn lượt lời trong [dữ liệu mẫu chung](prototype-data.js). Giữ tình huống Gate 3 sau ba ngày và mục giao diện còn cần nhóm xác nhận. B tạo thẻ cá nhân ngay sau họp; C tạo đề xuất toàn nhóm.

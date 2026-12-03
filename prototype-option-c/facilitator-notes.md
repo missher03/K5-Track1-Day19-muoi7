@@ -4,18 +4,15 @@ Tài liệu dành cho người điều phối, đọc riêng trước phiên th�
 
 ## Cách mở
 
-Mở [index.html](index.html) bằng trình duyệt. HTML, CSS và JavaScript chạy trực tiếp cùng thư mục. Trạng thái tồn tại trong trang hiện tại; tải lại hoặc đặt lại đưa về ban đầu. Phản hồi AI được dựng sẵn từ dữ liệu mẫu.
+Mở [index.html](index.html) bằng trình duyệt. HTML, CSS và JavaScript chạy từ repo đầy đủ; giữ tệp prototype-data.js ở thư mục cha. Trạng thái tồn tại trong trang hiện tại; tải lại hoặc đặt lại đưa về ban đầu. Phản hồi AI được dựng sẵn từ dữ liệu mẫu.
 
-## Bối cảnh chung đề xuất để A/B dùng lại
+## Bối cảnh chung cho A/B/C
 
-Nhóm bốn người gồm bạn, An, Bình và nhóm trưởng. Nộp Gate 3 sau ba ngày. Dữ liệu giả lập triển khai từ tình huống nhóm đã chốt, với các lượt lời sau.
+Nhóm bốn người gồm bạn, An, Bình và Lan (nhóm trưởng). Nộp Gate 3 sau ba ngày. Dữ liệu giả lập triển khai từ tình huống nhóm đã chốt, với các lượt lời sau.
 
-- [00:10] Nhóm trưởng nói “Nhóm bốn người mình nộp Gate 3 sau ba ngày. Bạn nhận tối ưu luồng AI và tốc độ phản hồi chatbot nhé.”
-- [00:28] Bạn nói “Mình nhận phần luồng AI và tốc độ phản hồi. Luồng AI phải xong trước khi An kiểm thử chatbot.”
-- [00:45] Nhóm trưởng nói “Bạn làm mượt giao diện nhé. An cũng đang sửa giao diện, phạm vi cụ thể hai bạn cần chốt lại.”
-- [01:02] An nói “Mình kiểm thử chatbot sau khi có luồng AI. Bình ghép báo cáo để nộp cùng hạn Gate 3.”
+Bốn lượt lời được giữ trong [prototype-data.js](../prototype-data.js). B/C cùng đọc trực tiếp tệp này, người dùng xem cùng nội dung trước khi quyết định.
 
-Các lượt lời, tên giả và mốc thời gian được cụ thể hóa để làm prototype. Chờ nhóm thống nhất dùng cùng fixture này cho A/B trước khi so sánh.
+Các lượt lời, tên giả và mốc thời gian được cụ thể hóa để làm prototype. B và C cùng nạp lời họp từ tệp prototype-data.js. A cần dùng cùng dữ liệu này khi dựng.
 
 ## Kỳ vọng hành vi
 
@@ -39,6 +36,4 @@ Ba trạng thái lần lượt là bối cảnh, đề xuất và quyết địn
 
 Link chia sẻ công khai và lượt kiểm tra chéo với đồng đội cần bổ sung trước phiên thử.
 
-## Đối chiếu cập nhật remote
-
-Commit 801196e bổ sung Option B với fixture Lan/Hùng/Vy, hạn trước 18 giờ thứ Năm và phần cache chưa chốt. Option C hiện triển khai fixture Gate 3 trước đó. Cả nhóm cần chọn một fixture chung rồi cập nhật A/B/C và nhiệm vụ trước buổi thử; điều kiện dùng chung dữ liệu của Gate 4 đang chờ hoàn thiện.
+B và C cùng dùng bốn lượt lời trong prototype-data.js. Các mốc thời gian hiển thị của B là mô phỏng phát lời họp; C dùng số thứ tự câu.

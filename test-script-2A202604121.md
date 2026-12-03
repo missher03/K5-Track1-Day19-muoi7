@@ -5,7 +5,7 @@ Người điều phối dự kiến là Tuấn theo ngữ cảnh cuộc trao đ�
 ## Chuẩn bị trước phiên
 
 - Mở ba link trong [prototype-link.md](prototype-link.md), thử reset riêng từng option. A/B chờ đồng đội bổ sung.
-- Dùng cùng bối cảnh, lời họp, nhiệm vụ, kiểu chữ và phong cách giao diện. Bản lời họp cụ thể được đề xuất ở [ghi chú Option C](prototype-option-c/facilitator-notes.md); cả nhóm cần đồng bộ trước khi thử so sánh.
+- Dùng cùng bối cảnh, lời họp, nhiệm vụ, kiểu chữ và phong cách giao diện. Bản lời họp chung được ghi ở [ghi chú Option C](prototype-option-c/facilitator-notes.md); B/C đã dùng chung tệp prototype-data.js; A cần kế thừa cùng dữ liệu trước khi thử so sánh.
 - Chừa đồng hồ và phiếu ghi trên máy hoặc giấy riêng cho người điều phối. Người thử giữ chuột và bàn phím.
 - Dự kiến thứ tự C/A/B cho phiên Tuấn để luân phiên với A/B/C và B/C/A của hai phiên còn lại; nhóm xác nhận lịch này trước khi bắt đầu.
 
@@ -55,5 +55,3 @@ Nếu hết bốn phút, ghi điểm dừng và chuyển lượt; giữ lại d�
 ## Phút 18–20 · Hoàn thiện ghi chép
 
 Tuấn tự điền hành vi, lời nguyên văn, diễn giải và điều cần kiểm tra tiếp trong phiếu của mình. Bổ sung kết quả nhiệm vụ từng option, trợ giúp đã dùng và lựa chọn có lý do. Quyết định một Next Change được cả nhóm đưa ra sau khi đọc đủ ba phiên.
-
-Bản B trong commit 801196e đã có dữ liệu mới về cache và hạn thứ Năm. Nhiệm vụ Gate 3 ở kịch bản này cần được cả nhóm đối chiếu lại sau khi chốt một fixture chung cho A/B/C.

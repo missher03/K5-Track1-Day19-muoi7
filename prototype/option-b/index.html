@@ -199,72 +199,40 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
   <div class="main"><header class="top" id="top"></header><main class="view" id="view"></main></div>
 </div>
 <div id="drawer"></div><div id="mini"></div><div id="modal"></div><div id="toast"></div><div id="panel"></div>
+<script src="../../prototype-data.js"></script>
 <script>
 {
 /* ---------- Dữ liệu mẫu: buổi họp (nhóm tự viết, nhân vật hư cấu) ---------- */
-const RAW=[
-['Lan','Mọi người vào đủ chưa? Hôm nay chốt nhanh việc cho buổi mentor 9 giờ sáng thứ Sáu nhé.','a_agenda'],
-['Hùng','Mình vào rồi.'],
-['Vy','Mình đây, mình tắt cam nhé.'],
-['Lan','Tuần trước mentor chê bot trả lời chậm, có câu mất gần 8 giây.'],
-['Lan','{ME} nhận phần tối ưu tốc độ phản hồi chatbot nhé.','a_v1'],
-['ME','Ok, để mình xem.'],
-['Lan','Mục tiêu là câu hỏi thường gặp trả lời dưới 3 giây.','a_target'],
-['ME','Đo trên máy mình hay trên bản deploy?'],
-['Lan','Trên bản deploy, vì mentor sẽ thử trên đó.','a_measure'],
-['Lan','Cache câu trả lời cho mấy câu hay hỏi chắc là nhanh nhất đấy.','a_cachelan'],
-['Lan','Hạn phần này là thứ Tư nhé.','a_due1'],
-['Vy','Ơ, mình tối thứ Năm mới quay video mà, thứ Tư hơi gấp với {ME}.'],
-['Lan','À vậy thứ Năm, nhưng xong trước 6 giờ tối để Vy kịp quay.','a_due2'],
-['Vy','{ME} xong thì gửi mình link bản deploy nhé.','a_vylink'],
-['Lan','Hùng sửa luồng chat nhé, đang bị lặp câu chào và hỏi lại thông tin người dùng đã nhập.','a_hung'],
-['Hùng','Ok. À luồng chat với tốc độ dính nhau đấy, chắc phần cache để mình làm luôn.','a_cachehung'],
-['Vy','Mà thứ Sáu mentor online hay ở phòng 304 nhỉ?'],
-['Lan','Chưa biết, mình nhắn mentor hỏi rồi báo sau. Thôi đi tiếp.','a_lanmentor'],
-['Lan','Vy quay video demo tối thứ Năm, dựng xong gửi nhóm trước 8 giờ sáng thứ Sáu nhé.','a_video'],
-['Vy','Ok, mình lo.'],
-['Lan','Slide thì mình làm khung với phần giới thiệu bài toán.','a_lanslide'],
-['Lan','Còn phần đánh giá kết quả test cho slide mentor thì {ME} làm luôn nhé.','a_v2'],
-['Lan','Làm vài slide kết quả test là được, không cần cầu kỳ đâu.','a_vague'],
-['Hùng','Bộ câu hỏi test hôm trước mình gom rồi, khoảng 40 câu, để trong Drive đấy.','a_drive'],
-['Vy','Lần trước mentor có hỏi độ chính xác đấy, nhớ không?','a_vyacc'],
-['Lan','Ừ ừ. Mọi người gửi phần slide cho mình trước tối thứ Năm nhé, mình ghép.','a_slidedue'],
-['Hùng','[không nghe rõ] ... server ...'],
-['Lan','Thôi tóm lại: {ME} tốc độ với kết quả test, Hùng luồng chat, Vy video, mình slide với hẹn mentor. Còn gì nhắn nhóm nhé.','a_recap']];
-const CH=[[0,'Mở đầu'],[3,'Tốc độ chatbot'],[14,'Luồng chat'],[18,'Video demo'],[20,'Slide và kết quả test'],[26,'Chốt lại']];
+const RAW=window.labFixture.transcript;
+const CH=[[0,'Luồng AI và tốc độ'],[2,'Phạm vi giao diện'],[3,'Phụ thuộc và bàn giao']];
 const lenOf=x=>(1.1+x.replace(/\[không nghe rõ\]/g,'').length/14);
 const L=[];{let t=2;RAW.forEach((r,i)=>{L.push({i,s:Math.round(t),w:r[0],x:r[1],id:r[2]||null});t+=lenOf(r[1].replace('{ME}','Minh'))+0.6})}
 const CHS=CH.map(c=>({i:c[0],n:c[1],s:L[c[0]].s}));
 const chapOf=i=>{let k=0;CHS.forEach((c,j)=>{if(c.i<=i)k=j});return k};
 const BY=Object.fromEntries(L.filter(l=>l.id).map(l=>[l.id,l.i]));
 const DUR=Math.round(L[L.length-1].s+lenOf(L[L.length-1].x)+1);
-const COL={Lan:'#b0144a',Hùng:'#0d7680',Vy:'#9a6a00',ME:'#3d5a80'};
-const PIT={Lan:1.15,Hùng:.8,Vy:1.3,ME:.95};
+const COL={Lan:'#b0144a',An:'#0d7680',Bình:'#9a6a00',ME:'#3d5a80'};
+const PIT={Lan:1.15,An:.8,Bình:1.3,ME:.95};
 
 /* ---------- Thẻ việc AI soạn nháp (Option B) ---------- */
 const AI=()=>[
- {id:'v1',title:'Tối ưu tốc độ phản hồi chatbot',q:['a_v1'],fields:[
-  {k:'done',label:'Xong khi',value:'Câu hỏi thường gặp trả lời dưới 3 giây, đo trên bản deploy',kind:'direct',q:['a_target','a_measure']},
-  {k:'give',label:'Giao cho',value:'Vy: link bản deploy đã tối ưu, để quay video demo',kind:'direct',q:['a_vylink']},
-  {k:'due',label:'Hạn',value:'Thứ Năm 3/12, trước 18:00 (Lan đổi từ thứ Tư trong họp)',kind:'direct',q:['a_due2','a_due1']},
-  {k:'scope',label:'Phạm vi có thể liên quan',value:'Lan gợi ý bạn cache câu trả lời cho câu hay hỏi, sau đó Hùng nói sẽ làm "phần cache". Trong họp chưa ai chốt cache thuộc ai.',kind:'warn',q:['a_cachelan','a_cachehung'],trap:'Bẫy 2 · cache'}]},
- {id:'v2',title:'Đánh giá kết quả test cho slide mentor',q:['a_v2'],fields:[
-  {k:'done',label:'Xong khi',value:'',kind:'missing',q:['a_vague','a_vyacc'],note:'Không tìm thấy trong buổi họp: chưa có số câu test, chỉ số đo hay số slide. Vy có nhắc mentor từng hỏi độ chính xác, nhưng chưa ai chốt. Hỏi người giao việc?',trap:'Bẫy 1 · Xong khi'},
-  {k:'need',label:'Cần từ',value:'Hùng: bộ khoảng 40 câu hỏi test trong Drive',kind:'inferred',q:['a_drive']},
-  {k:'give',label:'Giao cho',value:'Lan: phần slide để Lan ghép',kind:'direct',q:['a_slidedue']},
-  {k:'due',label:'Hạn',value:'Trước tối thứ Năm 3/12',kind:'direct',q:['a_slidedue']}]}];
-const DRAFT={'v2.done':{Lan:'Lan ơi, phần đánh giá kết quả test cho slide mentor: mình cần test bao nhiêu câu, đo chỉ số gì (thời gian phản hồi, độ chính xác...) và khoảng mấy slide thì là đạt?',Hùng:'Hùng ơi, phần kết quả test: Hùng có biết Lan muốn test bao nhiêu câu và đo chỉ số gì không?',Vy:'Vy ơi, lần trước mentor hỏi độ chính xác cụ thể là gì nhỉ? Mình đang làm phần kết quả test.'},
- 'v1.scope':{Hùng:'Hùng ơi, trong họp Hùng có nói "chắc phần cache để mình làm luôn", mà Lan cũng gợi ý mình làm cache trong phần tối ưu tốc độ. Phần cache này Hùng làm hay mình làm? Chốt luôn để khỏi làm trùng nhé.',Lan:'Lan ơi, Lan gợi ý mình làm cache, nhưng Hùng cũng nói sẽ làm phần cache. Lan chốt giúp cache là của ai nhé?',Vy:''}};
-const REPLY={'v2.done':{Lan:['Test hết 40 câu của Hùng nhé, có bảng thời gian phản hồi trước/sau và độ chính xác. Tầm 2 slide là đủ.','40 câu hỏi test; bảng thời gian phản hồi trước/sau và độ chính xác; 2 slide'],Hùng:['Mình không rõ, hỏi Lan nhé.',''],Vy:['Mentor hỏi bot trả lời đúng bao nhiêu phần trăm ấy.','']},
- 'v1.scope':{Hùng:['Ừ để mình làm cache nhé, {ME} tập trung rút gọn prompt với đổi model cho nhanh.','Hùng làm cache. Mình làm phần prompt và model.'],Lan:['Hùng làm cache nhé, {ME} làm phần prompt với model.','Hùng làm cache. Mình làm phần prompt và model.'],Vy:['Mình không rõ phần này.','']}};
+ {id:'v1',title:'Tối ưu luồng AI và tốc độ phản hồi chatbot',q:['a_v1'],fields:[
+  {k:'done',label:'Phạm vi',value:'Tối ưu luồng AI và tốc độ phản hồi chatbot',kind:'direct',q:['a_v1','a_accept']},
+  {k:'give',label:'Giao cho',value:'An: luồng AI hoàn thành để kiểm thử chatbot',kind:'direct',q:['a_accept','a_dependency']},
+  {k:'due',label:'Hạn',value:'Nộp Gate 3 sau 3 ngày; hoàn thành luồng AI trước bước An kiểm thử',kind:'direct',q:['a_v1','a_accept']}]},
+ {id:'v2',title:'Làm mượt giao diện',q:['a_v2'],fields:[
+  {k:'scope',label:'Phạm vi cần xác nhận',value:'Bạn và An cùng được nhắc đến ở phần giao diện; chưa chốt phần nào của mỗi người.',kind:'warn',q:['a_v2'],trap:'Điểm mở · phạm vi giao diện'},
+  {k:'due',label:'Hạn',value:'Nộp Gate 3 sau 3 ngày',kind:'direct',q:['a_v1']},
+  {k:'give',label:'Phụ thuộc',value:'Đối chiếu phần giao diện với An',kind:'direct',q:['a_v2']}]}];
+const DRAFT={'v2.scope':{An:'An ơi, phần giao diện của mình và An cần chốt ranh giới thế nào?',Lan:'Lan ơi, phần giao diện của mình và An cần chốt phạm vi cụ thể thế nào?',Bình:''}};
+const REPLY={'v2.scope':{An:['Mình chưa chốt, cần cùng Lan xác nhận lại.',''],Lan:['Giữ mục này chờ nhóm xác nhận nhé.',''],Bình:['Mình chưa rõ phần giao diện.','']}};
 
-/* ---------- Trạng thái ---------- */
-const KEY='sohop-optb-v3';
-const fresh=()=>({me:'Minh',view:'meetings',tab:'rec',chan:'group',phase:'pre',mi:0,t0:0,start:Date.now(),aiFail:false,
+const KEY='sohop-optb-gate3-v1';
+const fresh=()=>({me:'Bạn',view:'meetings',tab:'rec',chan:'group',phase:'pre',mi:0,t0:0,start:Date.now(),aiFail:false,
  card:{status:'none',mode:'ai',tasks:[]},asks:[],conf:0,
- chats:{group:[{w:'Vy',at:'14:12',x:'Mình đưa bản quay thử lên Drive rồi nhé, mọi người xem giúp.'},{w:'Hùng',at:'14:40',x:'Xem rồi, bot chờ lâu thật.'},{w:'Lan',at:'17:05',x:'8h30 tối nay họp nhé, chốt việc cho buổi mentor thứ Sáu.'},{w:'ME',at:'17:10',x:'Ok'}],
-  Lan:[{w:'Lan',at:'Thứ Tư 25/11',x:'{ME} ơi bản demo đầu tiên ổn rồi nhé, cảm ơn.'}],Hùng:[{w:'Hùng',at:'Thứ Sáu 27/11',x:'Mình đang gom bộ câu hỏi test, xong mình để vào Drive.'}],Vy:[]},
- unread:{group:0,Lan:0,Hùng:0,Vy:0},
+ chats:{group:[{w:'Bình',at:'14:12',x:'Mình đưa bản quay thử lên Drive rồi nhé, mọi người xem giúp.'},{w:'An',at:'14:40',x:'Xem rồi, bot chờ lâu thật.'},{w:'Lan',at:'17:05',x:'8h30 tối nay họp nhé, chốt việc nộp Gate 3 sau ba ngày.'},{w:'ME',at:'17:10',x:'Ok'}],
+  Lan:[{w:'Lan',at:'Thứ Tư 25/11',x:'{ME} ơi bản demo đầu tiên ổn rồi nhé, cảm ơn.'}],An:[{w:'An',at:'Thứ Sáu 27/11',x:'Mình đang gom bộ câu hỏi test, xong mình để vào Drive.'}],Bình:[]},
+ unread:{group:0,Lan:0,An:0,Bình:0},
  tasks:[{title:'Gom 50 câu hỏi tuyển sinh thường gặp',due:'Thứ Năm 26/11',status:'Xong',from:'Họp tuần 3 · 23/11'},{title:'Dựng bản demo đầu tiên lên server',due:'Chủ nhật 29/11',status:'Xong',from:'Họp tuần 3 · 23/11'}],
  log:[]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
@@ -293,7 +261,7 @@ function post(ch,w,x,extra){S.chats[ch].push({w,at:now(),x,...(extra||{})});if(w
 
 /* ---------- Âm thanh: đọc transcript bằng giọng của trình duyệt ---------- */
 let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang))}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
-const voiceFor=w=>VOICES.length?VOICES[['Lan','Hùng','Vy','ME'].indexOf(w)%VOICES.length]:null;
+const voiceFor=w=>VOICES.length?VOICES[['Lan','An','Bình','ME'].indexOf(w)%VOICES.length]:null;
 function aPlay(i,ctx,until,seq){A.seq=seq||null;A.sp=0;A.i=i;A.ctx=ctx;A.until=until??null;A.playing=true;speak();paintAudio()}
 function speak(){const tok=++A.tok;clearTimeout(A.timer);const l=L[A.i];if(A.ctx==='meeting')S.mi=A.i;const txt=nm(l.x).replace(/\[không nghe rõ\]/g,'');A.est=(1.1+txt.length/14)/A.rate;A.t1=Date.now();
  let done=false;const next=()=>{if(done||tok!==A.tok)return;done=true;adv()};
@@ -331,7 +299,7 @@ function nav(){const open=S.tasks.filter(t=>t.status!=='Xong').length;
  $('#nav').innerHTML=`<div class="logo" id="logo">Sổ họp</div><div class="ws">Nhóm 4 · Chatbot tuyển sinh</div>
  ${items.map(([v,n,b])=>`<button class="${cur===v?'on':''}" data-act="nav" data-v="${v}"><span>${n}</span>${b?`<span class="badge">${b}</span>`:''}</button>`).join('')}
  <div class="me">${av('ME')}<span>${esc(S.me)}<br><span style="opacity:.7">Thành viên</span></span></div>`}
-function top(){const c={meetings:'<b>Cuộc họp</b>',room:'Cuộc họp › <b>Họp chuẩn bị mentor</b>',meeting:'Cuộc họp › <b>Họp chuẩn bị mentor</b>',tasks:'<b>Việc của tôi</b>',chat:'<b>Tin nhắn</b>'}[S.view];
+function top(){const c={meetings:'<b>Cuộc họp</b>',room:'Cuộc họp › <b>Họp chuẩn bị Gate 3</b>',meeting:'Cuộc họp › <b>Họp chuẩn bị Gate 3</b>',tasks:'<b>Việc của tôi</b>',chat:'<b>Tin nhắn</b>'}[S.view];
  $('#top').innerHTML=`<div class="crumb">${c}</div><div class="row">${S.phase==='live'&&S.view!=='room'?`<button class="live" data-act="nav" data-v="room"><i></i>Đang họp · quay lại</button>`:''}<span class="clock">Thứ Hai 30/11 · ${now()}</span></div>`}
 function render(){nav();top();$('#view').innerHTML=({meetings:vMeetings,room:vRoom,meeting:vMeeting,tasks:vTasks,chat:vChat}[S.view]||vMeetings)();
  if(U.edit){const e=$('#ein');if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}
@@ -341,37 +309,37 @@ function render(){nav();top();$('#view').innerHTML=({meetings:vMeetings,room:vRo
 
 /* ---------- Danh sách cuộc họp ---------- */
 function vMeetings(){const st={none:'Chưa xem',drafting:'AI đang soạn',draft:'Bản nháp, chưa xác nhận',confirmed:'Đã xác nhận'}[S.card.status];
- const cur=S.phase==='pre'?`<span class="pill amb">Đang diễn ra</span><p class="small mute" style="margin:6px 0 0">Lan đã bắt đầu lúc 20:30 · Lan, Hùng, Vy đang trong phòng</p>`:S.phase==='live'?`<span class="pill amb">Bạn đang tham gia</span>`:`<span class="pill">Đã kết thúc ${hm(Math.ceil(DUR/60))} · ghi âm ${mmss(DUR)}</span><p class="small mute" style="margin:6px 0 0">Phần việc của bạn: <b>${st}</b></p>`;
+ const cur=S.phase==='pre'?`<span class="pill amb">Đang diễn ra</span><p class="small mute" style="margin:6px 0 0">Lan đã bắt đầu lúc 20:30 · Lan, An, Bình đang trong phòng</p>`:S.phase==='live'?`<span class="pill amb">Bạn đang tham gia</span>`:`<span class="pill">Đã kết thúc ${hm(Math.ceil(DUR/60))} · ghi âm ${mmss(DUR)}</span><p class="small mute" style="margin:6px 0 0">Phần việc của bạn: <b>${st}</b></p>`;
  const act=S.phase==='pre'?`<button class="btn pri" data-act="join">Tham gia</button>`:S.phase==='live'?`<button class="btn pri" data-act="nav" data-v="room">Quay lại cuộc họp</button>`:`<button class="btn" data-act="openmeet">Mở</button>`;
  return `<h1>Cuộc họp</h1>
  <h2 style="margin-top:22px;font-size:17px">Hôm nay</h2>
- <div class="list"><div class="paper mt"><div class="date">30<small>Thứ Hai</small></div><div><h3>Họp chuẩn bị mentor</h3>${cur}</div>${act}</div></div>
+ <div class="list"><div class="paper mt"><div class="date">30<small>Thứ Hai</small></div><div><h3>Họp chuẩn bị Gate 3</h3>${cur}</div>${act}</div></div>
  <h2 style="margin-top:26px;font-size:17px">Sắp tới</h2>
- <div class="list"><div class="paper mt"><div class="date">4<small>Thứ Sáu</small></div><div><h3>Gặp mentor</h3><p class="small mute" style="margin:4px 0 0">9:00 · online hoặc phòng 304</p></div><span></span></div></div>
+ <div class="list"><div class="paper mt"><div class="date">3<small>Thứ Năm</small></div><div><h3>Nộp Gate 3</h3><p class="small mute" style="margin:4px 0 0">Hạn chung sau ba ngày</p></div><span></span></div></div>
  <h2 style="margin-top:26px;font-size:17px">Trước đó</h2>
  <div class="list"><div class="paper mt" style="opacity:.8"><div class="date">23<small>Thứ Hai</small></div><div><h3>Họp tuần 3</h3><p class="small mute" style="margin:4px 0 0">Ghi âm 24:10 · Phần việc của bạn: đã xác nhận 2 việc</p></div><span></span></div></div>`}
 
 /* ---------- Phòng họp (bản ghi dạng video) ---------- */
 function vRoom(){const l=L[Math.max(A.ctx==='meeting'?A.i:S.mi,0)],k=chapOf(l.i);
  return `<div class="room"><div class="stage">
-  <div class="tiles">${['Lan','Hùng','Vy','ME'].map(w=>`<div class="tile" data-w="${w}">${w==='Lan'?'<span class="rec">Đang ghi âm</span>':''}${av(w)}<span class="nm">${esc(who(w))}${w==='ME'?' (bạn)':''}${w==='Lan'?' · chủ trì':''}</span><span class="mic">${w==='Vy'?'Tắt cam':''}</span></div>`).join('')}</div>
+  <div class="tiles">${['Lan','An','Bình','ME'].map(w=>`<div class="tile" data-w="${w}">${w==='Lan'?'<span class="rec">Đang ghi âm</span>':''}${av(w)}<span class="nm">${esc(who(w))}${w==='ME'?' (bạn)':''}${w==='Lan'?' · chủ trì':''}</span><span class="mic">${w==='Bình'?'Tắt cam':''}</span></div>`).join('')}</div>
   <div class="cap" id="cap" aria-live="polite"><b>${esc(who(l.w))}</b>${esc(nm(l.x))}</div>
   <div class="ctl"><button class="btn sm" data-act="mprev">Đoạn trước</button><button class="btn sm" id="pp-meeting" data-act="mplay">Phát</button><button class="btn sm" data-act="mnext">Đoạn sau</button>
    ${tlHTML('meeting')}<span class="time" id="tm-meeting">${mmss(l.s)} / ${mmss(DUR)}</span>
    <select id="rate-meeting" aria-label="Tốc độ phát">${[1,1.25,1.5,2].map(r=>`<option value="${r}" ${A.rate===r?'selected':''}>${r}×</option>`).join('')}</select>
    <button class="btn sm pri" data-act="leave">Rời cuộc họp</button></div>
  </div>
- <aside class="paper"><h2>Họp chuẩn bị mentor</h2><p class="small mute" style="margin-top:6px">Lan chủ trì · 4 người · cả nhóm đã đồng ý ghi âm</p>
+ <aside class="paper"><h2>Họp chuẩn bị Gate 3</h2><p class="small mute" style="margin-top:6px">Lan chủ trì · 4 người · cả nhóm đã đồng ý ghi âm</p>
   <ul class="chap">${CHS.map((c,j)=>`<li class="${j===k?'cur':''}"><button data-act="chap" data-i="${c.i}"><span class="ts">${mmss(c.s)}</span><span>${esc(c.n)}</span></button></li>`).join('')}</ul>
  </aside></div>`}
-function endMeeting(early){if(S.phase==='ended')return;aStop();S.phase='ended';S.t0=Date.now();log(early?'rời họp sớm':'cuộc họp kết thúc',early?'tại '+mmss(L[S.mi].s):'');
+function endMeeting(early){if(S.phase==='ended')return;aStop();S.phase='ended';S.t0=Date.now();S.card={status:'draft',mode:'ai',tasks:AI()};log(early?'rời họp sớm':'cuộc họp kết thúc',early?'tại '+mmss(L[S.mi].s):'');
  post('group','Lan','Cảm ơn mọi người. Mình cập nhật bảng phân công vào Drive rồi nhé, mọi người vào xem phần của mình.');
  U.modal={type:'ended',early};S.view='meeting';S.tab='rec';render()}
 
 /* ---------- Trang cuộc họp sau khi kết thúc ---------- */
 function vMeeting(){const st={none:'',drafting:'Đang soạn',draft:'Nháp',confirmed:'Đã xác nhận'}[S.card.status];
- return `<div class="row between"><div><h1>Họp chuẩn bị mentor</h1><p class="mute small" style="margin:8px 0 0">Thứ Hai 30/11 · 20:30–${hm(Math.ceil(DUR/60))} · ghi âm ${mmss(DUR)} · Lan, ${esc(S.me)}, Hùng, Vy · cả nhóm đã đồng ý ghi âm</p></div></div>
- <div class="tabs" role="tablist"><button role="tab" class="${S.tab==='rec'?'on':''}" data-act="tab" data-t="rec">Bản ghi và audio</button><button role="tab" class="${S.tab==='mine'?'on':''}" data-act="tab" data-t="mine">Phần việc của tôi ${st?`<span class="pill" style="margin-left:6px">${st}</span>`:''}</button></div>
+ return `<div class="row between"><div><h1>Họp chuẩn bị Gate 3</h1><p class="mute small" style="margin:8px 0 0">Thứ Hai 30/11 · 20:30–${hm(Math.ceil(DUR/60))} · ghi âm ${mmss(DUR)} · Lan, ${esc(S.me)}, An, Bình · cả nhóm đã đồng ý ghi âm</p></div></div>
+ <p class="note">${esc(window.labFixture.context)} ${esc(window.labFixture.task)}</p><div class="tabs" role="tablist"><button role="tab" class="${S.tab==='rec'?'on':''}" data-act="tab" data-t="rec">Bản ghi và audio</button><button role="tab" class="${S.tab==='mine'?'on':''}" data-act="tab" data-t="mine">Phần việc của tôi ${st?`<span class="pill" style="margin-left:6px">${st}</span>`:''}</button></div>
  ${S.tab==='rec'?vRec():vMine()}`}
 function vRec(){const q=U.search.trim().toLowerCase();let lastC=-1;
  const rows=L.filter(l=>!q||nm(l.x).toLowerCase().includes(q)||who(l.w).toLowerCase().includes(q)).map(l=>{const c=chapOf(l.i);const h=c!==lastC&&!q?`<h3>${mmss(CHS[c].s)} · ${esc(CHS[c].n)}</h3>`:'';lastC=c;
@@ -389,7 +357,7 @@ function vRec(){const q=U.search.trim().toLowerCase();let lastC=-1;
 
 /* ---------- Phần việc của tôi: luồng AI Option B ---------- */
 function vMine(){const s=S.card.status;
- if(s==='none')return `<div class="paper empty"><h2>AI chưa soạn phần việc của bạn</h2><p class="mute" style="max-width:520px;margin:10px auto 18px">AI đọc ghi âm buổi họp và soạn nháp thẻ việc riêng cho bạn, kèm câu trích và mốc thời gian. AI chỉ biết những gì đã được nói ra. Thẻ nháp chỉ bạn thấy.</p><button class="btn pri" data-act="draft">Xem phần việc của tôi</button></div>`;
+ if(s==='none')return `<div class="paper empty"><h2>Thẻ nháp cá nhân sau họp</h2><p class="mute" style="max-width:520px;margin:10px auto 18px">AI đọc ghi âm buổi họp và soạn nháp thẻ việc riêng cho bạn, kèm câu trích và mốc thời gian. AI chỉ biết những gì đã được nói ra. Thẻ nháp chỉ bạn thấy.</p><button class="btn pri" data-act="draft">Xem phần việc của tôi</button></div>`;
  if(s==='drafting'){const steps=['Đọc ghi âm '+mmss(DUR),'Tìm thấy '+L.filter(l=>l.w==='ME'||l.x.includes('{ME}')).length+' câu nhắc tới '+S.me,'Gắn trích dẫn cho từng trường','Đánh dấu chỗ buổi họp chưa chốt'];
   return `<div class="paper" style="max-width:640px"><h2>AI đang soạn thẻ nháp cho ${esc(S.me)}</h2><ul class="draft">${steps.map((t,i)=>`<li class="${i<U.dstep?'done':''}">${esc(t)}${i===U.dstep&&!U.stopped?'…':''}</li>`).join('')}</ul><div class="bar"><i style="width:${U.dstep/steps.length*100}%"></i></div>
   <div class="row" style="margin-top:16px">${U.stopped?`<span class="mute small">Đã dừng soạn.</span><button class="btn" data-act="resume">Tiếp tục soạn</button><button class="btn" data-act="manual">Tự viết từ đầu</button>`:`<button class="btn" data-act="stop">Dừng soạn</button>`}</div></div>`}
@@ -405,7 +373,7 @@ function fieldV(t,f){const id=t.id+'.'+f.k,ed=U.edit&&U.edit.id===id?U.edit:null
   if(a&&a.reply)st+=`<div class="reply"><b>${esc(a.to)}</b>: ${esc(nm(a.reply))}${a.fill&&f.value!==a.fill?`<div class="acts"><button class="btn sm" data-act="usereply" data-id="${id}">Điền theo câu trả lời</button></div>`:''}</div>`}
  let acts='';
  if(ed){if(ed.mode==='skip')acts=`<div class="ed"><label for="ein" class="small">Vì sao bỏ qua mục này?</label><input id="ein" placeholder="VD: Đã rõ, không trùng"><div class="row"><button class="btn sm pri" data-act="save" data-id="${id}">Lưu</button><button class="btn sm" data-act="cancel">Huỷ</button></div></div>`;
-  else acts=`<div class="ed">${f.k==='scope'?`<div class="chips">${['Mình làm cache','Hùng làm cache','Mình làm cache câu hay hỏi, Hùng cache phần luồng chat'].map(c=>`<button class="btn sm" data-act="chip" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}<label for="ein" class="small">${esc(f.label)}</label><textarea id="ein" rows="2">${ed.mode==='fill'?'':esc(f.value)}</textarea><div class="row"><button class="btn sm pri" data-act="save" data-id="${id}">Lưu</button><button class="btn sm" data-act="cancel">Huỷ</button></div></div>`}
+  else acts=`<div class="ed">${f.k==='scope'?`<div class="chips">${['Giữ chờ nhóm xác nhận phạm vi giao diện'].map(c=>`<button class="btn sm" data-act="chip" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}<label for="ein" class="small">${esc(f.label)}</label><textarea id="ein" rows="2">${ed.mode==='fill'?'':esc(f.value)}</textarea><div class="row"><button class="btn sm pri" data-act="save" data-id="${id}">Lưu</button><button class="btn sm" data-act="cancel">Huỷ</button></div></div>`}
  else if(f.rej)acts=`<div class="acts"><button class="btn sm" data-act="unrej" data-id="${id}">Khôi phục</button></div>`;
  else if((f.kind==='missing'||f.kind==='warn')&&!f.st)acts=`<div class="acts row"><button class="btn sm pri" data-act="ask" data-id="${id}">Hỏi lại</button><button class="btn sm" data-act="fill" data-id="${id}">Tự điền</button><button class="btn sm" data-act="skip" data-id="${id}">Bỏ qua</button></div>`;
  else if(f.st)acts=`<div class="acts"><button class="btn link" data-act="restat" data-id="${id}">Đổi cách xử lý</button></div>`;
@@ -453,12 +421,12 @@ function vTasks(){const open=S.tasks.filter(t=>t.status!=='Xong'),done=S.tasks.f
   <select aria-label="Trạng thái" data-act="tstatus" data-i="${i}" style="min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--paper)">${['Chưa bắt đầu','Đang làm','Xong'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
   ${t.fields?`<details style="margin-top:10px"><summary class="small">Chi tiết từ thẻ việc</summary><div class="tbl"><table>${t.fields.map(f=>`<tr><th style="width:170px">${esc(f.label)}</th><td>${f.value?esc(nm(f.value)):'<span class="mute">Chưa có</span>'}${f.note?`<br><span class="small mute">${esc(f.note)}</span>`:''}</td></tr>`).join('')}</table></div></details>`:''}</div>`};
  return `<h1>Việc của tôi</h1>
- ${S.card.status==='draft'?`<div class="note">Bạn có thẻ việc nháp từ buổi “Họp chuẩn bị mentor” chưa xác nhận. <button class="btn link" data-act="openmine">Mở thẻ nháp</button></div>`:''}
+ ${S.card.status==='draft'?`<div class="note">Bạn có thẻ việc nháp từ buổi “Họp chuẩn bị Gate 3” chưa xác nhận. <button class="btn link" data-act="openmine">Mở thẻ nháp</button></div>`:''}
  <h2 style="margin-top:20px;font-size:17px">Đang làm</h2><div class="list">${open.map(row).join('')||'<p class="mute">Chưa có việc nào. Việc sẽ xuất hiện ở đây sau khi bạn xác nhận thẻ việc của một buổi họp.</p>'}</div>
  <h2 style="margin-top:24px;font-size:17px">Đã xong</h2><div class="list">${done.map(row).join('')}</div>`}
 
 /* ---------- Tin nhắn ---------- */
-function vChat(){const c=S.chan;const chs=[['group','Nhóm chung','#'],['Lan','Lan','Lan'],['Hùng','Hùng','Hùng'],['Vy','Vy','Vy']];
+function vChat(){const c=S.chan;const chs=[['group','Nhóm chung','#'],['Lan','Lan','Lan'],['An','An','An'],['Bình','Bình','Bình']];
  return `<h1 style="margin-bottom:16px">Tin nhắn</h1><div class="chat"><div class="chl">${chs.map(([k,n,w])=>`<button class="${c===k?'on':''}" data-act="chan" data-c="${k}">${k==='group'?'<span class="av" style="background:#555">#</span>':av(w)}<span style="flex:1">${n}</span>${S.unread[k]?`<span class="badge">${S.unread[k]}</span>`:''}</button>`).join('')}</div>
  <div class="thread"><div class="msgs">${S.chats[c].map(m=>`<div class="msg">${av(m.w)}<div><div class="meta"><b style="color:var(--ink)">${esc(who(m.w))}</b> · ${esc(m.at)}</div><div>${esc(nm(m.x))}</div>${m.from?`<div class="from">Từ thẻ việc · ${esc(m.from)}</div>`:''}</div></div>`).join('')||'<p class="mute">Chưa có tin nhắn.</p>'}</div>
  <form class="comp" id="comp"><label for="ctext" class="small" style="position:absolute;left:-9999px">Tin nhắn</label><textarea id="ctext" rows="1" placeholder="Nhắn ${c==='group'?'cả nhóm':esc(c)}…"></textarea><button class="btn pri">Gửi</button></form></div></div>`}
@@ -475,7 +443,7 @@ function drawer(){const el=$('#drawer'),d=U.src;if(!d){el.innerHTML='';return}co
 function modal(){const m=U.modal,el=$('#modal');if(!m){el.innerHTML='';return}
  if(m.type==='ended')el.innerHTML=`<div class="scrim"><div class="modal" role="dialog" aria-label="Cuộc họp đã kết thúc"><h2>${m.early?'Bạn đã rời cuộc họp':'Lan đã kết thúc cuộc họp'}</h2><p class="mute">Bản ghi và audio của buổi họp đã được lưu. Bạn có thể nghe lại bất kỳ đoạn nào.</p><div class="row"><button class="btn pri" data-act="close">Xem bản ghi</button></div></div></div>`;
  if(m.type==='leave')el.innerHTML=`<div class="scrim"><div class="modal" role="dialog" aria-label="Rời cuộc họp"><h2>Rời cuộc họp?</h2><p class="mute">Cuộc họp vẫn còn đang diễn ra. Bạn sẽ không quay lại phòng họp được, nhưng có thể nghe lại bản ghi.</p><div class="row"><button class="btn pri" data-act="leaveok">Rời cuộc họp</button><button class="btn" data-act="close">Ở lại</button></div></div></div>`;
- if(m.type==='ask'){const d=DRAFT[m.id]||{};el.innerHTML=`<div class="scrim"><div class="modal" role="dialog" aria-label="Hỏi lại"><h2>Hỏi lại</h2><p class="small mute">AI soạn sẵn câu hỏi. Bạn đọc, sửa nếu cần, rồi tự bấm Gửi. Tin nhắn chỉ đi khi bạn gửi.</p><label for="ato" class="small"><b>Gửi tới</b></label><select id="ato">${['Lan','Hùng','Vy'].map(p=>`<option ${p===m.to?'selected':''}>${p}</option>`).join('')}</select><label for="atx" class="small"><b>Nội dung</b></label><textarea id="atx" rows="5">${esc(d[m.to]||'')}</textarea><div class="row"><button class="btn pri" data-act="send">Gửi</button><button class="btn" data-act="close">Huỷ</button></div></div></div>`;
+ if(m.type==='ask'){const d=DRAFT[m.id]||{};el.innerHTML=`<div class="scrim"><div class="modal" role="dialog" aria-label="Hỏi lại"><h2>Hỏi lại</h2><p class="small mute">AI soạn sẵn câu hỏi. Bạn đọc, sửa nếu cần, rồi tự bấm Gửi. Tin nhắn chỉ đi khi bạn gửi.</p><label for="ato" class="small"><b>Gửi tới</b></label><select id="ato">${['Lan','An','Bình'].map(p=>`<option ${p===m.to?'selected':''}>${p}</option>`).join('')}</select><label for="atx" class="small"><b>Nội dung</b></label><textarea id="atx" rows="5">${esc(d[m.to]||'')}</textarea><div class="row"><button class="btn pri" data-act="send">Gửi</button><button class="btn" data-act="close">Huỷ</button></div></div></div>`;
   const s=$('#ato');s.onchange=()=>{m.to=s.value;$('#atx').value=(DRAFT[m.id]||{})[m.to]||''}}}
 
 /* ---------- Bảng điều phối (ẩn: Ctrl+Shift+O hoặc bấm 3 lần vào chữ Sổ họp) ---------- */
@@ -485,15 +453,15 @@ function panel(){if(!U.panel){$('#panel').innerHTML='';return}
  const n=ev=>S.log.filter(x=>x.ev===ev).length;
  const pending=p=>S.asks.some(a=>a.to===p&&!a.reply);
  $('#panel').innerHTML=`<aside class="panel" aria-label="Bảng điều phối"><div class="row between"><h2>Bảng điều phối</h2><button class="btn sm" data-act="panel">Đóng</button></div>
- <details><summary class="small"><b>Kịch bản giới thiệu cho người thử</b></summary><p class="small" style="margin-top:8px">Bạn là ${esc(S.me)}, thành viên nhóm 4 người làm chatbot tư vấn tuyển sinh. Tối thứ Hai, nhóm trưởng Lan họp để chia việc cho buổi mentor 9:00 sáng thứ Sáu. Hãy tham gia cuộc họp, rồi trong khoảng 5 phút sau họp xác định phần việc của bạn: làm gì, làm đến đâu là xong, cần gì từ ai, giao gì cho ai, hạn khi nào. Chỗ nào chưa rõ thì xử lý trước khi bắt tay vào làm. Cứ dùng ứng dụng như bình thường và nói to điều bạn đang nghĩ.</p></details>
- <div class="met"><span>Bẫy 1 · Xong khi (Việc 2)</span><b>${trapRes('Bẫy 1 · Xong khi')}</b><span>Bẫy 2 · cache</span><b>${trapRes('Bẫy 2 · cache')}</b><span>Mở thẻ (từ lúc họp xong)</span><b>${first('bấm xem phần việc')}</b><span>Mở bảng phân công / nhóm chat</span><b>${first('mở kênh chat')}</b><span>Phát bản ghi sau họp</span><b>${n('phát bản ghi')+n('tua bản ghi')} lần</b><span>Tìm trong bản ghi</span><b>${n('tìm trong bản ghi')}</b><span>Bấm xem nguồn trong thẻ</span><b>${n('xem nguồn')}</b><span>Nghe câu trong ngăn nguồn</span><b>${n('nghe nguồn')+n('nghe câu trong nguồn')}</b><span>Mở nguồn sang tab Bản ghi</span><b>${n('mở trong bản ghi')}</b><span>Nhắn tin tự do</span><b>${n('nhắn tin')}</b><span>Bấm Xác nhận khi đang khoá</span><b>${n('bấm xác nhận khi khoá')}</b><span>Sửa trường</span><b>${n('sửa')}</b><span>Xác nhận thẻ</span><b>${first('xác nhận')}</b></div>
+ <details><summary class="small"><b>Kịch bản giới thiệu cho người thử</b></summary><p class="small" style="margin-top:8px">${esc(window.labFixture.context)} ${esc(window.labFixture.task)}</p></details>
+ <div class="met"><span>Điểm mở · phạm vi giao diện (Việc 2)</span><b>${trapRes('Điểm mở · phạm vi giao diện')}</b><span>Điểm mở · phạm vi giao diện</span><b>${trapRes('Điểm mở · phạm vi giao diện')}</b><span>Mở thẻ (từ lúc họp xong)</span><b>${first('bấm xem phần việc')}</b><span>Mở bảng phân công / nhóm chat</span><b>${first('mở kênh chat')}</b><span>Phát bản ghi sau họp</span><b>${n('phát bản ghi')+n('tua bản ghi')} lần</b><span>Tìm trong bản ghi</span><b>${n('tìm trong bản ghi')}</b><span>Bấm xem nguồn trong thẻ</span><b>${n('xem nguồn')}</b><span>Nghe câu trong ngăn nguồn</span><b>${n('nghe nguồn')+n('nghe câu trong nguồn')}</b><span>Mở nguồn sang tab Bản ghi</span><b>${n('mở trong bản ghi')}</b><span>Nhắn tin tự do</span><b>${n('nhắn tin')}</b><span>Bấm Xác nhận khi đang khoá</span><b>${n('bấm xác nhận khi khoá')}</b><span>Sửa trường</span><b>${n('sửa')}</b><span>Xác nhận thẻ</span><b>${first('xác nhận')}</b></div>
  <h3>Thiết lập</h3>
  <label class="small" for="pme">Tên người thử trong hệ thống</label><input id="pme" value="${esc(S.me)}">
  <label class="row small"><input type="checkbox" id="pfail" ${S.aiFail?'checked':''} ${S.card.status!=='none'?'disabled':''} style="width:auto"> AI không đọc được buổi họp (đặt trước khi mở thẻ)</label>
  ${S.phase!=='ended'?`<button class="btn sm" data-act="pskip">Tua tới cuối cuộc họp</button>`:''}
  <h3>Trả lời thay (Wizard of Oz)</h3>
- <div class="row"><button class="btn sm" data-act="preply" data-p="Lan" ${pending('Lan')?'':'disabled'}>Lan trả lời câu hỏi từ thẻ</button><button class="btn sm" data-act="preply" data-p="Hùng" ${pending('Hùng')?'':'disabled'}>Hùng trả lời câu hỏi từ thẻ</button></div>
- <div class="row"><select id="pfrom" style="width:auto">${['Lan','Hùng','Vy'].map(p=>`<option>${p}</option>`).join('')}</select><select id="pto" style="width:auto"><option value="dm">nhắn riêng</option><option value="group">Nhóm chung</option></select></div>
+ <div class="row"><button class="btn sm" data-act="preply" data-p="Lan" ${pending('Lan')?'':'disabled'}>Lan trả lời câu hỏi từ thẻ</button><button class="btn sm" data-act="preply" data-p="An" ${pending('An')?'':'disabled'}>An trả lời câu hỏi từ thẻ</button></div>
+ <div class="row"><select id="pfrom" style="width:auto">${['Lan','An','Bình'].map(p=>`<option>${p}</option>`).join('')}</select><select id="pto" style="width:auto"><option value="dm">nhắn riêng</option><option value="group">Nhóm chung</option></select></div>
  <textarea id="ptx" rows="2" placeholder="Tin nhắn tự soạn"></textarea><button class="btn sm" data-act="pcustom">Gửi tin nhắn này</button>
  <h3>Nhật ký</h3><div class="log">${S.log.map(e=>`<div>${e.t<0?'trong họp':'+'+mmss(e.t)} · ${esc(e.ev)}${e.d?' · '+esc(e.d):''}</div>`).join('')||'Chưa có'}</div>
  <div class="row"><button class="btn sm" data-act="copy">Chép nhật ký (JSON)</button><button class="btn sm" data-act="reset">Đặt lại phiên</button></div><p class="small mute" id="cpm"></p></aside>`;
@@ -552,7 +520,7 @@ document.addEventListener('click',e=>{
  case 'rejt':snap('bỏ việc');ctask(el.dataset.t).rej=true;log('bỏ việc',ctask(el.dataset.t).title);render();break;
  case 'unrejt':snap('khôi phục việc');ctask(el.dataset.t).rej=false;log('khôi phục việc');render();break;
  case 'restat':snap('đổi cách xử lý');r.f.st=null;log('đổi cách xử lý',r.f.trap||id);render();break;
- case 'ask':U.modal={type:'ask',id,to:r.f.k==='scope'?'Hùng':'Lan'};log('mở hộp hỏi lại',r.f.trap||id);modal();break;
+ case 'ask':U.modal={type:'ask',id,to:r.f.k==='scope'?'An':'Lan'};log('mở hộp hỏi lại',r.f.trap||id);modal();break;
  case 'send':{const m=U.modal,txt=$('#atx').value.trim();if(!txt){$('#atx').focus();break}const {t,f}=resolve(m.id);snap('gửi câu hỏi');
   S.asks.push({to:m.to,about:m.id,text:txt,clock:now(),reply:null,fill:''});post(m.to,'ME',txt,{from:f.label+' · '+t.title});
   f.st={type:'ask',to:m.to,clock:now(),ask:S.asks.length-1};log('xử lý',(f.trap||m.id)+': hỏi lại '+m.to);U.modal=null;render();break}
@@ -561,8 +529,8 @@ document.addEventListener('click',e=>{
  case 'add':{snap('thêm việc');const t={id:'n'+Date.now(),title:'',q:[],fields:own()};S.card.tasks.push(t);U.edit={id:'title.'+t.id,mode:'edit'};log('thêm việc');render();break}
  case 'jump':{const t=document.getElementById(el.dataset.to);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});const b=t.querySelector('.acts button');if(b)b.focus({preventScroll:true})}break}
  case 'confirm':{const p=pend();if(p.length){log('bấm xác nhận khi khoá',p.length+' mục');const l=$('#lock');if(l)l.textContent=`Chưa xác nhận được: còn ${p.length} mục cần Hỏi lại, Tự điền hoặc Bỏ qua.`;if(p[0].f){const n=document.getElementById(`f-${p[0].t.id}-${p[0].f.k}`);if(n)n.scrollIntoView({behavior:'smooth',block:'center'})}break}
-  S.card.status='confirmed';S.card.confClock=now();S.tasks=S.tasks.filter(t=>t.from!=='Họp chuẩn bị mentor · 30/11');
-  S.card.tasks.filter(t=>!t.rej).forEach(t=>{const d=t.fields.find(f=>f.k==='due'&&!f.rej);S.tasks.unshift({title:t.title,due:d&&d.value,status:'Chưa bắt đầu',from:'Họp chuẩn bị mentor · 30/11',fields:t.fields.filter(f=>!f.rej).map(f=>({label:f.label,value:f.value,note:f.st&&f.st.type==='ask'?'Đã hỏi '+f.st.to:f.st&&f.st.type==='skip'?'Bỏ qua: '+f.st.why:''}))})});
+  S.card.status='confirmed';S.card.confClock=now();S.tasks=S.tasks.filter(t=>t.from!=='Họp chuẩn bị Gate 3 · 30/11');
+  S.card.tasks.filter(t=>!t.rej).forEach(t=>{const d=t.fields.find(f=>f.k==='due'&&!f.rej);S.tasks.unshift({title:t.title,due:d&&d.value,status:'Chưa bắt đầu',from:'Họp chuẩn bị Gate 3 · 30/11',fields:t.fields.filter(f=>!f.rej).map(f=>({label:f.label,value:f.value,note:f.st&&f.st.type==='ask'?'Đã hỏi '+f.st.to:f.st&&f.st.type==='skip'?'Bỏ qua: '+f.st.why:''}))})});
   log('xác nhận');U.undo=[];render();toast('Đã xác nhận thẻ việc. Lan sẽ thấy trên bảng việc của nhóm.');break}
  case 'reopen':S.card.status='draft';log('mở lại thẻ để sửa');render();break;
  case 'chan':S.chan=el.dataset.c;S.unread[S.chan]=0;log('mở kênh chat',S.chan);render();break;
@@ -572,7 +540,7 @@ document.addEventListener('click',e=>{
  case 'preply':{const p=el.dataset.p,q=S.asks.find(x=>x.to===p&&!x.reply);if(!q)break;const rr=(REPLY[q.about]||{})[p]||['Ừ, như trong họp nhé.',''];q.reply=rr[0];q.fill=nm(rr[1]);post(p,p,rr[0]);log('điều phối: '+p+' trả lời');render();break}
  case 'pcustom':{const from=$('#pfrom').value,to=$('#pto').value==='dm'?from:'group',x=$('#ptx').value.trim();if(!x)break;
   if(to!=='group'){const q=S.asks.find(z=>z.to===from&&!z.reply);if(q){q.reply=x;q.fill=''}}post(to,from,x);log('điều phối: '+from+' nhắn',x);render();break}
- case 'copy':{const txt=JSON.stringify({nguoi_thu:S.me,bay1:trapRes('Bẫy 1 · Xong khi'),bay2:trapRes('Bẫy 2 · cache'),log:S.log,asks:S.asks,the:S.card},null,1);const fb=()=>{$('#cpm').innerHTML=`<textarea rows="6">${esc(txt)}</textarea>`};try{navigator.clipboard.writeText(txt).then(()=>{$('#cpm').textContent='Đã chép.'},fb)}catch(x){fb()}break}
+ case 'copy':{const txt=JSON.stringify({nguoi_thu:S.me,bay1:trapRes('Điểm mở · phạm vi giao diện'),bay2:trapRes('Điểm mở · phạm vi giao diện'),log:S.log,asks:S.asks,the:S.card},null,1);const fb=()=>{$('#cpm').innerHTML=`<textarea rows="6">${esc(txt)}</textarea>`};try{navigator.clipboard.writeText(txt).then(()=>{$('#cpm').textContent='Đã chép.'},fb)}catch(x){fb()}break}
  case 'reset':aStop();clearTimeout(U.dt);S=fresh();Object.assign(U,{src:null,edit:null,undo:[],modal:null,dstep:0,stopped:false,search:''});try{localStorage.removeItem(KEY)}catch(x){}render();break}
 });
 document.addEventListener('change',e=>{const t=e.target;

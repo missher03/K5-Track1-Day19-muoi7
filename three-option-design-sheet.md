@@ -1,4 +1,4 @@
-﻿# Phiếu thiết kế · Meeting notes
+# Phiếu thiết kế · Meeting notes
 
 Nguồn quyết định thiết kế: bản `options.md` nhóm đã chốt trong thư mục prototype Option C của lab ngày 17.
 
@@ -159,3 +159,8 @@ Ba prototype không triển khai ghi nhớ sở thích hoặc học hỏi từ p
 - Mức tự trị cân xứng với hậu quả rủi ro: option C dùng **Ask** thay vì tự động gán.
 - Người dùng có Preview, Edit, Reject và Undo.
 - Nếu AI sai, dữ liệu ban đầu vẫn được giữ và người dùng có thể quay về nhập thủ công.
+
+
+## Dữ liệu triển khai Chặng 4
+
+B và C nạp cùng bốn lượt lời ở [prototype-data.js](prototype-data.js). Lan là nhóm trưởng, An kiểm thử chatbot, Bình ghép báo cáo. Phạm vi giao diện giữa người thử và An còn mở; mọi phương án dùng hạn Gate 3 sau ba ngày. A cần kế thừa cùng bối cảnh, nhiệm vụ và lời họp khi dựng.
