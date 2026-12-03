@@ -6,4 +6,4 @@ Khung dành cho Chặng 4. Cập nhật link mở trực tiếp từng phương 
 | --- | --- |
 | A · Bảng xác nhận chung | Chưa có |
 | B · Personal Action Card | [Mở bản online](https://claude.ai/artifact/WD3hmBYLFUKkfPsfvMU6rr) · [Mã nguồn và cách chạy](prototype/option-b/README.md) |
-| C · AI đề xuất phân công | Chưa có |
+| C · AI đề xuất phân công | [Mở prototype cục bộ](prototype-option-c/index.html) · Chờ link công khai |

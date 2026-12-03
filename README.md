@@ -42,3 +42,11 @@ Chưa có dữ liệu kiểm thử ngày 19. Mỗi người có một phiếu ch
 ## 6. AI Support Log
 
 Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng bộ thiết kế ba phương án và dữ liệu mẫu theo bản nhóm đã chốt. [Nhật ký sử dụng AI](ai-support-log.md)
+
+## Tiến độ Chặng 4–5 · Phần Option C
+
+[Prototype Option C](prototype-option-c/index.html) có ba trạng thái, nguồn theo đề xuất, cảnh báo giao diện chưa chốt, duyệt từng mục, sửa, giữ chờ, từ chối, nhập thủ công và hoàn tác. [Ghi chú người điều phối](prototype-option-c/facilitator-notes.md) chứa dữ liệu giả lập cụ thể và điểm quan sát để nhóm đồng bộ A/B.
+
+[Kịch bản Chặng 5 của Tuấn](test-script-2A202604121.md) chuẩn bị một phiên đủ A/B/C với người đã phỏng vấn ngày 17. Vai người điều phối đang lấy theo ngữ cảnh người dùng là Nguyễn Văn Tuấn; thành viên xác nhận trước phiên thử.
+
+Chờ link công khai, prototype A/B và kiểm tra chéo thực tế trước khi đánh giá Gate 4. Dữ liệu Chặng 6 sẽ được từng thành viên tự ghi sau phiên thử.

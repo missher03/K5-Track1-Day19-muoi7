@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Option C · AI đề xuất phân công</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app-shell">
+  <header class="topbar"><div><p class="eyebrow">Meeting notes · Option C</p><h1>Xác nhận đầu việc sau họp</h1></div><button class="button ghost" id="reset">Đặt lại ban đầu</button></header>
+  <nav class="stepper" aria-label="Tiến trình"><span>Bối cảnh</span><span>Đề xuất AI</span><span>Quyết định</span></nav>
+  <section id="context" class="screen active">
+    <article class="card">
+      <h2>Nhóm bốn người · Nộp Gate 3 sau ba ngày</h2>
+      <p>Bạn vừa rời cuộc họp online. Trước khi bắt đầu làm, bạn cần biết đúng việc, phạm vi, hạn và phần việc có người khác đang chờ.</p>
+      <div class="fixture" id="fixture"></div>
+      <h3>Nhiệm vụ của bạn</h3>
+      <p>Hãy dùng phương án này để chốt phần việc bạn sẽ bắt đầu làm, thể hiện rõ phạm vi, hạn và phụ thuộc với đồng đội; giữ lại những chi tiết còn cần xác nhận.</p>
+      <p>AI đã tạo nháp sau khi cuộc họp kết thúc. Bạn giữ quyền duyệt trước khi áp dụng.</p>
+      <button id="start" class="button primary">Xem đề xuất sau họp</button>
+    </article>
+  </section>
+  <section id="proposals" class="screen">
+    <div class="proposal-layout">
+      <article class="card"><h2>Phân công AI đề xuất</h2><p class="notice">Đây là nháp từ lời họp. AI có thể hiểu nhầm người nhận hoặc phạm vi; thông tin chưa chốt được giữ để xác nhận.</p><div id="cards"></div>
+        <div class="footer-actions"><button class="button ghost" id="manual">Thêm việc thủ công</button><button class="button ghost" id="undo">Hoàn tác</button><button class="button primary" id="review">Xem trước quyết định</button></div>
+        <p id="message" role="status"></p>
+      </article>
+      <aside class="card"><h2>Lời họp làm căn cứ</h2><div id="evidence">Mở nguồn trên một đề xuất để đối chiếu.</div></aside>
+    </div>
+  </section>
+  <section id="result" class="screen"><article class="card"><h2>Rà soát quyết định của bạn</h2><div id="summary"></div><p id="status" role="status"></p><div class="footer-actions"><button class="button ghost" id="back">Quay lại sửa</button><button class="button primary" id="confirm">Xác nhận bản phân công</button><button class="button ghost" id="revoke" hidden>Hoàn tác xác nhận</button></div></article></section>
+  <dialog id="editor"><form id="editForm"><h2>Chỉnh phần việc</h2>
+    <label for="scope">Phạm vi</label><textarea id="scope" required></textarea>
+    <label for="owner">Người phụ trách</label><input id="owner" placeholder="Để trống nếu chưa chốt">
+    <label for="deadline">Hạn hoàn thành</label><input id="deadline" placeholder="Để trống nếu chưa chốt">
+    <label for="dependency">Phụ thuộc</label><textarea id="dependency"></textarea>
+    <label for="question">Điểm còn cần xác nhận</label><textarea id="question"></textarea>
+    <div class="footer-actions"><button type="button" id="cancel" class="button ghost">Hủy</button><button class="button primary">Lưu bản sửa</button></div>
+  </form></dialog>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
