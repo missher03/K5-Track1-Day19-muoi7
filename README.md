@@ -1,0 +1,44 @@
+﻿# Lab ngày 19 · Nhóm muoi7
+
+## 1. Case của nhóm
+
+**Case 6 — Meeting notes: Biên bản và chia việc tự động.** Điểm thiết kế là khoảnh khắc thành viên quay lại làm việc sau họp và cần biết phần nào thuộc về mình. [Thành viên nhóm](TEAM.md) · [Nguồn ngày 17](https://github.com/missher03/K5-Track1-Day17-muoi7)
+
+## 2. Hypothesis Problem
+
+Khi kết thúc một buổi họp online nhiều thảo luận và quay lại làm việc, thành viên nhận việc gặp khó khăn trong việc xác nhận đúng phạm vi và deadline của đầu việc mình phụ trách, bởi thông tin phân công đã tồn tại nhưng chưa được ghi nhận lại hoặc tham chiếu đúng lúc, dẫn đến làm trùng/lệch phần việc, làm lại, chậm tiến độ và ảnh hưởng đến đồng đội.
+
+Ẩn số cho buổi thử là cơ chế nào giúp người nhận phát hiện việc trùng hoặc lệch phạm vi trước khi bắt đầu, và họ dùng căn cứ nào để xác nhận hạn cùng phần việc phụ thuộc. [Bằng chứng và giả thuyết ở Chặng 1](three-option-design-sheet.md#chang-1)
+
+## 3. Three Solution Options
+
+Cùng một tình huống cho cả ba phương án: nhóm bốn người chuẩn bị nộp Gate 3 sau ba ngày. Người nhận cần xác định phạm vi tối ưu luồng AI, tốc độ phản hồi chatbot và giao diện, cùng điểm phụ thuộc giữa luồng AI và bước kiểm thử chatbot.
+
+| Option | Khi nào bắt đầu? | Ai quyết định? |
+| --- | --- | --- |
+| A · Bảng xác nhận chung | Trong hoặc ngay sau họp, thành viên tự ghi dòng việc vào bảng chung. | Cả nhóm đọc lại và xác nhận người phụ trách, phạm vi, hạn và phụ thuộc. AI không can thiệp. |
+| B · Personal Action Card | AI tạo sẵn thẻ nháp cá nhân sau họp. Người nhận chủ động mở thẻ. | Người nhận đối chiếu nguồn, sửa từng trường rồi xác nhận hoặc từ chối thẻ. |
+| C · AI đề xuất phân công | Khi họp kết thúc, AI chủ động quét nội dung và đề xuất phân công, đánh dấu chỗ có thể trùng hoặc lệch. | Người dùng duyệt, sửa hoặc từ chối từng đề xuất trước khi áp dụng; có thể nhập thủ công. |
+
+[Hợp đồng so sánh và bảng quyết định thiết kế](three-option-design-sheet.md) · [Nơi cập nhật link trải nghiệm ở Chặng 4](prototype-link.md)
+
+## 4. Đóng góp của từng thành viên
+
+Mỗi người tự ghi option phụ trách, quyết định Human–AI mình tham gia và việc hỗ trợ đồng đội sau khi thực hiện.
+
+- **Nguyễn Văn Quốc · 2A202603864** — Chờ thành viên tự điền.
+- **Đào Hồng Thắng · 2A202604076** — Chờ thành viên tự điền.
+- **Nguyễn Văn Tuấn · 2A202604121** — Chờ thành viên tự điền.
+
+## 5. Dữ liệu kiểm thử và bài học
+
+Chưa có dữ liệu kiểm thử ngày 19. Mỗi người có một phiếu cho phiên mình điều phối. Quy luật hành vi, Next Change và Still Unproven sẽ được ghi sau ba phiên.
+
+- [Phiếu của Nguyễn Văn Quốc](prototype-feedback-2A202603864.md)
+- [Phiếu của Đào Hồng Thắng](prototype-feedback-2A202604076.md)
+- [Phiếu của Nguyễn Văn Tuấn](prototype-feedback-2A202604121.md)
+- [Bảng tổng hợp nhóm](group-feedback-synthesis.md)
+
+## 6. AI Support Log
+
+Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng bộ thiết kế ba phương án và dữ liệu mẫu theo bản nhóm đã chốt. [Nhật ký sử dụng AI](ai-support-log.md)
