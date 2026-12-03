@@ -1,0 +1,9 @@
+/* Chỉ có trong bản gộp prototype/index.html: màn hình chọn option. Option được giữ trên URL (#A, #B, #C). */
+addEventListener('hashchange',()=>location.reload());
+function chooser(){const O=[['A','Bảng xác nhận chung','Không có AI. Bạn tự ghi từng dòng việc lên bảng chung, đính kèm câu trong bản ghi làm căn cứ, đánh dấu điểm cần nhóm xác nhận, rồi xác nhận read-back.'],
+ ['B','Thẻ việc cá nhân','AI soạn nháp thẻ việc riêng cho bạn, có nguồn trong bản ghi. Bạn tự đối chiếu, sửa, hỏi lại. Nút xác nhận khoá cho tới khi xử lý xong điểm chưa chắc.'],
+ ['C','AI đề xuất phân công','AI quét buổi họp và chủ động báo đề xuất phân công cho cả nhóm. Bạn duyệt, sửa, giữ để xác nhận hoặc từ chối từng mục rồi áp dụng.']];
+ document.querySelector('.app').outerHTML=`<main class="view" style="max-width:980px;margin:0 auto;padding:clamp(20px,4vw,48px)">
+ <h1>Sổ họp · Prototype A/B/C</h1><p class="mute" style="max-width:62ch;margin-top:10px">Ba option dùng chung cuộc họp "Họp chốt việc Gate 3", bản ghi có audio và bảng điều phối (Ctrl+Shift+O). Chỉ phần làm việc sau họp khác nhau. Mỗi option lưu tiến trình riêng, có thể chuyển qua lại bằng ô "Đổi option" ở thanh bên trái.</p>
+ <div class="board" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px">${O.map(([k,n,d])=>`<div class="paper" style="display:flex;flex-direction:column;gap:12px"><span class="pill" style="align-self:flex-start">Option ${k}</span><h2 style="font-size:22px">${n}</h2><p class="small mute" style="margin:0;flex:1">${d}</p><a class="btn pri" href="#${k}" style="text-align:center;text-decoration:none">Mở option ${k}</a></div>`).join('')}</div>
+ <p class="small mute" style="margin-top:24px">Dùng Edge để có giọng đọc tiếng Việt. Trước mỗi người thử: mở bảng điều phối và bấm Đặt lại phiên trong từng option đã dùng.</p></main>`}

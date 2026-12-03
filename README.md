@@ -45,7 +45,7 @@ Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng
 
 ## Tiến độ Chặng 4–5 · Phần Option A
 
-[Prototype Option A](prototype/option-a/index.html) đã đồng bộ bốn lượt lời họp và tình huống Gate 3 chung với B/C: gồm ba trạng thái màn hình, không dùng AI suy luận (`Don't Act`), cho phép thành viên tự ghi dòng việc lên bảng chung, đối chiếu lời họp và dòng của An/Bình, đánh dấu “Cần nhóm xác nhận” cho mục giao diện chưa chốt, sửa trực tiếp, hoàn tác thao tác và hoàn tác xác nhận. Xem thêm [Ghi chú người điều phối Option A](prototype/option-a/facilitator-notes.md).
+[Prototype Option A](prototype/option-a/index.html) dùng chung khung giao diện, cuộc họp và bản ghi có audio với B/C. Cơ chế sau họp theo thiết kế của Quốc: không dùng AI (`Don't Act`), người dùng tự ghi dòng việc lên bảng chung (phạm vi, người phụ trách, hạn, phụ thuộc), tự đính kèm câu trong bản ghi làm căn cứ, đánh dấu "Cần nhóm xác nhận" cho mục giao diện chưa chốt, đối chiếu dòng của An và Bình, xem trước rồi xác nhận read-back. Có sửa, hoàn tác thao tác và hoàn tác xác nhận. Xem thêm [Ghi chú người điều phối Option A](prototype/option-a/facilitator-notes.md).
 
 ## Tiến độ Chặng 4–5 · Phần Option C
 
@@ -56,4 +56,4 @@ Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng
 Chờ link công khai bản đã đồng bộ, prototype A và kiểm tra chéo thực tế trước khi đánh giá Gate 4. Dữ liệu Chặng 6 sẽ được từng thành viên tự ghi sau phiên thử.
 
 
-B và C dùng cùng bốn lượt lời, được viết trực tiếp trong từng prototype. Giữ tình huống Gate 3 sau ba ngày và mục giao diện còn cần nhóm xác nhận. B tạo thẻ cá nhân ngay sau họp; C tạo đề xuất toàn nhóm.
+A, B và C dùng chung khung giao diện "Sổ họp" và cùng một cuộc họp khoảng 2,5 phút (giữ nguyên văn bốn lượt lời đã chốt), tạo từ [prototype/src](prototype/README.md). Giữ tình huống Gate 3 sau ba ngày và mục giao diện còn cần nhóm xác nhận. B tạo thẻ cá nhân ngay sau họp; C tạo đề xuất toàn nhóm.

@@ -4,15 +4,15 @@ Tài liệu dành cho người điều phối, đọc riêng trước phiên th�
 
 ## Cách mở
 
-Mở [index.html](index.html) bằng trình duyệt. HTML, CSS và JavaScript chạy trực tiếp từ thư mục Option C. Trạng thái tồn tại trong trang hiện tại; tải lại hoặc đặt lại đưa về ban đầu. Phản hồi AI được dựng sẵn từ dữ liệu mẫu.
+Mở [index.html](index.html) bằng trình duyệt. A/B/C dùng chung khung giao diện và dữ liệu, xem [prototype/README.md](../README.md). Trạng thái lưu trong trình duyệt; dùng Đặt lại phiên trong bảng điều phối (Ctrl+Shift+O) trước người thử tiếp theo. Phản hồi AI được dựng sẵn từ dữ liệu mẫu.
 
 ## Bối cảnh chung cho A/B/C
 
 Nhóm bốn người gồm bạn, An, Bình và Lan (nhóm trưởng). Nộp Gate 3 sau ba ngày. Dữ liệu giả lập triển khai từ tình huống nhóm đã chốt, với các lượt lời sau.
 
-Bốn lượt lời được viết trực tiếp trong mã nguồn B và C. Người dùng xem cùng nội dung trước khi quyết định.
+Cuộc họp dài khoảng 2,5 phút, giữ nguyên văn bốn lượt lời nhóm đã chốt và thêm các câu bối cảnh xung quanh. Dữ liệu nằm ở prototype/src/app.js, dùng chung cho A/B/C.
 
-Các lượt lời, tên giả và mốc thời gian được cụ thể hóa để làm prototype. B và C giữ cùng lời họp ngay trong từng prototype. A cần dùng cùng dữ liệu này khi dựng.
+Các lượt lời, tên giả và mốc thời gian được cụ thể hóa để làm prototype.
 
 ## Kỳ vọng hành vi
 
@@ -32,8 +32,8 @@ Giữ im lặng về ranh giới giao diện, ý nghĩa phụ thuộc, điều k
 
 ## Tiêu chí kiểm tra nội bộ trước buổi thử
 
-Ba trạng thái lần lượt là bối cảnh, đề xuất và quyết định. Sửa hoặc từ chối từng mục phải phản ánh ở cả thẻ và kết quả. Giữ chờ cho phép duyệt phần đã rõ. Hoàn tác khôi phục sửa/xóa/duyệt; hủy xác nhận trả trạng thái về chưa chốt. Đặt lại xóa toàn bộ thao tác của lượt hiện tại.
+Luồng: tham gia họp, AI chủ động báo có đề xuất khi họp kết thúc, duyệt từng đề xuất, áp dụng. Sửa hoặc từ chối từng mục phải phản ánh ở cả thẻ và kết quả. Giữ chờ cho phép duyệt phần đã rõ. Hoàn tác khôi phục sửa/xóa/duyệt; hủy xác nhận trả trạng thái về chưa chốt. Đặt lại xóa toàn bộ thao tác của lượt hiện tại.
 
 Link chia sẻ công khai và lượt kiểm tra chéo với đồng đội cần bổ sung trước phiên thử.
 
-B và C dùng cùng bốn lượt lời ngay trong từng prototype. Các mốc thời gian hiển thị của B là mô phỏng phát lời họp; C dùng số thứ tự câu.
+A/B/C dùng cùng cuộc họp, cùng mốc thời gian và cùng bản ghi có audio.

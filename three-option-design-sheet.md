@@ -163,4 +163,4 @@ Ba prototype không triển khai ghi nhớ sở thích hoặc học hỏi từ p
 
 ## Dữ liệu triển khai Chặng 4
 
-B và C dùng cùng bốn lượt lời, được viết trực tiếp trong từng prototype. Lan là nhóm trưởng, An kiểm thử chatbot, Bình ghép báo cáo. Phạm vi giao diện giữa người thử và An còn mở; mọi phương án dùng hạn Gate 3 sau ba ngày. A cần kế thừa cùng bối cảnh, nhiệm vụ và lời họp khi dựng.
+A, B và C dùng chung khung giao diện và cùng một cuộc họp khoảng 2,5 phút, giữ nguyên văn bốn lượt lời đã chốt ([prototype/README.md](prototype/README.md)). Lan là nhóm trưởng, An kiểm thử chatbot, Bình ghép báo cáo. Phạm vi giao diện giữa người thử và An còn mở; mọi phương án dùng hạn Gate 3 sau ba ngày. A cần kế thừa cùng bối cảnh, nhiệm vụ và lời họp khi dựng.

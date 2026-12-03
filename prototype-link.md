@@ -4,6 +4,9 @@ Khung dành cho Chặng 4. Cập nhật link mở trực tiếp từng phương 
 
 | Option | Link trải nghiệm |
 | --- | --- |
-| A · Bảng xác nhận chung | [Mở bản A đã đồng bộ](prototype/option-a/index.html) · [Ghi chú điều phối](prototype/option-a/facilitator-notes.md) |
-| B · Personal Action Card | [Mở bản B đã đồng bộ](prototype/option-b/index.html) · [Cách chạy](prototype/option-b/README.md) · Chờ cập nhật bản online |
-| C · AI đề xuất phân công | [Mở prototype cục bộ](prototype/option-c/index.html) · Chờ link công khai |
+| Cả ba (chọn trên giao diện) | [Mở bản gộp A/B/C](prototype/index.html) |
+| A · Bảng xác nhận chung | [Mở Option A](prototype/option-a/index.html) · [Ghi chú điều phối](prototype/option-a/facilitator-notes.md) |
+| B · Personal Action Card | [Mở Option B](prototype/option-b/index.html) |
+| C · AI đề xuất phân công | [Mở Option C](prototype/option-c/index.html) · [Ghi chú điều phối](prototype/option-c/facilitator-notes.md) |
+
+Cả ba option dùng chung khung giao diện, dữ liệu cuộc họp và bảng điều phối. Cách mở, cách sửa và cấu trúc: [prototype/README.md](prototype/README.md). Link công khai: chờ cập nhật.
