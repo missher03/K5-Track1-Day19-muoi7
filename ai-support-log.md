@@ -2,11 +2,9 @@
 
 | Người sử dụng | Công cụ | Việc thực hiện | Phần nhóm tự kiểm tra hoặc sửa |
 | --- | --- | --- | --- |
-| Người yêu cầu dựng repo (chờ tự ghi họ tên và mã học viên) | Codex | Đọc README, TEAM và ghi chép ngày 17; dựng khung nộp bài; soạn giả thuyết thu hẹp, Comparison Contract và Human–AI Decision Table; tạo đoạn họp giả lập. | Nhóm chỉ ra bản nháp đầu dùng sai bộ option và yêu cầu dùng bản đã chốt. Codex đã sửa giả thuyết, dữ liệu mẫu, thời điểm kích hoạt và quyền xác nhận của A/B/C theo `options.md`. |
-
-Mỗi thành viên bổ sung lần dùng AI của mình, phần đã dùng và chỉnh sửa cụ thể. Phần đóng góp cá nhân và bài học sau kiểm thử do từng người tự viết.
-
-| Nguyễn Văn Tuấn · 2A202604121 (suy ra từ ngữ cảnh, chờ xác nhận) | Codex | Tái sử dụng CSS và tham khảo prototype C cũ; dựng ba trạng thái Option C, sửa luồng duyệt và phục hồi; cụ thể hóa lời họp giả lập, soạn kịch bản Chặng 5 và ghi chú điều phối. | Chờ thành viên kiểm tra chéo, đồng bộ fixture A/B và ghi các chỉnh sửa thực tế. |
+| Nguyễn Văn Tuấn · 2A202604121 | Codex | Đọc tài liệu ngày 17, dựng khung repo và hỗ trợ soạn Chặng 1–3. | Tuấn phát hiện bộ option ban đầu lệch với bản nhóm đã chốt và yêu cầu Codex đối chiếu `options.md`, sửa lại giả thuyết, cơ chế, dữ liệu mẫu và quyền xác nhận của A/B/C. |
+| Nguyễn Văn Tuấn · 2A202604121 | Codex | Hỗ trợ viết mã prototype Option C, các thao tác duyệt, sửa, từ chối, giữ chờ và hoàn tác; soạn kịch bản Chặng 5, ghi chú điều phối và cập nhật Git. | Tuấn yêu cầu đưa B/C về cùng tình huống Gate 3 đã thống nhất, sửa trực tiếp dữ liệu trong prototype, bỏ tệp trung gian và chuyển C vào thư mục prototype. Codex thực hiện chỉnh mã và kiểm tra cú pháp, nguồn trích dẫn cùng logic tương tác. |
+| Nguyễn Văn Tuấn · 2A202604121 | Codex | Biên tập câu chữ phiếu feedback do Tuấn điền nhật ký AI. | Tuấn cung cấp ghi chép phiên thử và ý nhận xét. Bản biên tập giữ số liệu và lời trích nguyên văn, làm rõ lựa chọn C, nhu cầu giảm nhập tay và mong muốn nhóm trưởng xác nhận phần chưa rõ. |
 | Nguyễn Văn Quốc · 2A202603864 | Antigravity | Dựng ba trạng thái cho Prototype Option A (`prototype/option-a/index.html`) và ghi chú điều phối Option A, đồng bộ bốn lượt lời họp và tình huống Gate 3 với Option B và Option C; soạn kịch bản Chặng 5 (`test-script-2A202603864.md`) và hỗ trợ cấu trúc lại 4 tầng tư duy cho phiếu kiểm thử Chặng 6. | Kiểm tra đảm bảo Option A tuân thủ cơ chế không dùng AI (`Don't Act`), bổ sung giữ trạng thái “Cần nhóm xác nhận” khi phạm vi giao diện chồng lấn với An, thêm hoàn tác thao tác và hoàn tác xác nhận; tự điều phối phiên test thật với tester `2A202603446`, giữ nguyên văn lời phản chứng về NotebookLM và sửa lại lỗi ghi nhầm mã người điều phối trước khi nộp. |
 
 B/C đã dùng chung dữ liệu mẫu theo tình huống Gate 3 trong bản options.md nhóm chốt. Phần mô phỏng chạy cục bộ trong trình duyệt; chưa có link triển khai công khai.

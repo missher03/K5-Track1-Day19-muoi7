@@ -28,7 +28,7 @@ Mỗi người tự ghi option phụ trách, quyết định Human–AI mình th
 
 - **Nguyễn Văn Quốc · 2A202603864** — Phụ trách dựng [Prototype Option A · Bảng xác nhận chung](prototype/option-a/index.html) kèm [ghi chú điều phối](prototype/option-a/facilitator-notes.md) theo cơ chế User-led / không dùng AI (người nhận tự ghi nhận dòng việc, đối chiếu bốn lượt lời họp và dòng của đồng đội, xác nhận read-back, giữ điểm chồng lấn giao diện ở trạng thái “Cần nhóm xác nhận”, hỗ trợ sửa và hoàn tác); tham gia thống nhất Human–AI Decision Table cho Option A; soạn [kịch bản Chặng 5](test-script-2A202603864.md) và hoàn thành phiên kiểm thử A/B/C với tester `2A202603446` tại [phiếu kiểm thử cá nhân](prototype-feedback-2A202603864.md).
 - **Đào Hồng Thắng · 2A202604076** — Chờ thành viên tự điền.
-- **Nguyễn Văn Tuấn · 2A202604121** — Chờ thành viên tự điền.
+- **Nguyễn Văn Tuấn · 2A202604121** — Phụ trách Option C · AI đề xuất phân công, sử dụng Codex hỗ trợ triển khai prototype và kịch bản kiểm thử. Rà soát phần Role & Agency, Evidence và Control & Recovery của Option C theo bản nhóm đã chốt: AI chủ động tạo đề xuất sau họp, người dùng giữ quyền duyệt, sửa, từ chối hoặc giữ mục chưa rõ để xác nhận; có nguồn đối chiếu và hoàn tác. Yêu cầu sửa bản AI đề xuất lệch với ba option đã thống nhất, đồng bộ dữ liệu mẫu và thời điểm tạo thẻ của B/C, đồng thời sắp xếp Option C vào thư mục prototype để nhóm dễ sử dụng. Điều phối phiên thử đủ A/B/C với người đã phỏng vấn ngày 17 và tự điền phiếu ghi nhận hành vi, lựa chọn cùng sự đánh đổi của người thử. Đoạn đóng góp được Codex hỗ trợ diễn đạt từ công việc đã thực hiện và ghi chép của Tuấn.
 
 ## 5. Dữ liệu kiểm thử và bài học
 
@@ -51,7 +51,7 @@ Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng
 
 [Prototype Option C](prototype/option-c/index.html) có ba trạng thái, nguồn theo đề xuất, cảnh báo giao diện chưa chốt, duyệt từng mục, sửa, giữ chờ, từ chối, nhập thủ công và hoàn tác. [Ghi chú người điều phối](prototype/option-c/facilitator-notes.md) chứa dữ liệu giả lập cụ thể và điểm quan sát để nhóm đồng bộ A/B.
 
-[Kịch bản Chặng 5 của Tuấn](test-script-2A202604121.md) chuẩn bị một phiên đủ A/B/C với người đã phỏng vấn ngày 17. Vai người điều phối đang lấy theo ngữ cảnh người dùng là Nguyễn Văn Tuấn; thành viên xác nhận trước phiên thử.
+[Kịch bản Chặng 5 của Tuấn](test-script-2A202604121.md) chuẩn bị một phiên đủ A/B/C với người đã phỏng vấn ngày 17. Người điều phối là Nguyễn Văn Tuấn · 2A202604121.
 
 Chờ link công khai bản đã đồng bộ, prototype A và kiểm tra chéo thực tế trước khi đánh giá Gate 4. Dữ liệu Chặng 6 sẽ được từng thành viên tự ghi sau phiên thử.
 
