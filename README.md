@@ -32,7 +32,7 @@ Mỗi người tự ghi option phụ trách, quyết định Human–AI mình th
 
 ## 5. Dữ liệu kiểm thử và bài học
 
-Chưa có dữ liệu kiểm thử ngày 19. Mỗi người có một phiếu cho phiên mình điều phối. Quy luật hành vi, Next Change và Still Unproven sẽ được ghi sau ba phiên.
+Đã có ghi chép ba phiên thử. Phiên Tuấn với tester 2A202603509 diễn ra 12–13 giờ ngày 03/12/2026, theo thứ tự C → A → B. Người thử chọn C để giảm nhập tay, chấp nhận thêm bước nhóm trưởng xác nhận phần chưa rõ. Ở C, họ mở nguồn, giữ mục giao diện để xác nhận, duyệt phần đã rõ và thử hoàn tác; cần trợ giúp một lần. Trạng thái xác nhận cuối của từng option chưa được ghi nhận. Dữ liệu phiên Tuấn đã được đưa vào bảng tổng hợp. Nhóm cần hoàn thiện đối chiếu hành vi và chốt một Next Change cùng Still Unproven.
 
 - [Phiếu của Nguyễn Văn Quốc](prototype-feedback-2A202603864.md)
 - [Phiếu của Đào Hồng Thắng](prototype-feedback-2A202604076.md)
@@ -53,7 +53,7 @@ Codex hỗ trợ đối chiếu tài liệu ngày 17, dựng khung repo, đồng
 
 [Kịch bản Chặng 5 của Tuấn](test-script-2A202604121.md) chuẩn bị một phiên đủ A/B/C với người đã phỏng vấn ngày 17. Người điều phối là Nguyễn Văn Tuấn · 2A202604121.
 
-Chờ link công khai bản đã đồng bộ, prototype A và kiểm tra chéo thực tế trước khi đánh giá Gate 4. Dữ liệu Chặng 6 sẽ được từng thành viên tự ghi sau phiên thử.
+Đã có prototype A/B/C và phiếu kiểm thử của Tuấn. Link công khai và kết quả kiểm tra chéo cần được nhóm cập nhật trước khi hoàn tất đánh giá Gate 4.
 
 
 A, B và C dùng chung khung giao diện "Sổ họp" và cùng một cuộc họp khoảng 2,5 phút (giữ nguyên văn bốn lượt lời đã chốt), tạo từ [prototype/src](prototype/README.md). Giữ tình huống Gate 3 sau ba ngày và mục giao diện còn cần nhóm xác nhận. B tạo thẻ cá nhân ngay sau họp; C tạo đề xuất toàn nhóm.
