@@ -26,7 +26,7 @@ Cùng một tình huống cho cả ba phương án: nhóm bốn người chuẩn
 
 Mỗi người tự ghi option phụ trách, quyết định Human–AI mình tham gia và việc hỗ trợ đồng đội sau khi thực hiện.
 
-- **Nguyễn Văn Quốc · 2A202603864** — Phụ trách dựng [Prototype Option A · Bảng xác nhận chung](prototype/option-a/index.html) kèm [ghi chú điều phối](prototype/option-a/facilitator-notes.md) theo cơ chế User-led / không dùng AI (người nhận tự ghi nhận dòng việc, đối chiếu bốn lượt lời họp và dòng của đồng đội, xác nhận read-back, giữ điểm chồng lấn giao diện ở trạng thái “Cần nhóm xác nhận”, hỗ trợ sửa và hoàn tác); tham gia thống nhất Human–AI Decision Table cho Option A.
+- **Nguyễn Văn Quốc · 2A202603864** — Phụ trách dựng [Prototype Option A · Bảng xác nhận chung](prototype/option-a/index.html) kèm [ghi chú điều phối](prototype/option-a/facilitator-notes.md) theo cơ chế User-led / không dùng AI (người nhận tự ghi nhận dòng việc, đối chiếu bốn lượt lời họp và dòng của đồng đội, xác nhận read-back, giữ điểm chồng lấn giao diện ở trạng thái “Cần nhóm xác nhận”, hỗ trợ sửa và hoàn tác); tham gia thống nhất Human–AI Decision Table cho Option A; soạn [kịch bản Chặng 5](test-script-2A202603864.md) và hoàn thành phiên kiểm thử A/B/C với tester `2A202603446` tại [phiếu kiểm thử cá nhân](prototype-feedback-2A202603864.md).
 - **Đào Hồng Thắng · 2A202604076** — Chờ thành viên tự điền.
 - **Nguyễn Văn Tuấn · 2A202604121** — Chờ thành viên tự điền.
 
