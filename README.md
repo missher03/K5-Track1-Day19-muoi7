@@ -32,7 +32,10 @@ Mỗi người tự ghi option phụ trách, quyết định Human–AI mình th
 
 ## 5. Dữ liệu kiểm thử và bài học
 
-Đã có ghi chép ba phiên thử. Phiên Tuấn với tester 2A202603509 diễn ra 12–13 giờ ngày 03/12/2026, theo thứ tự C → A → B. Người thử chọn C để giảm nhập tay, chấp nhận thêm bước nhóm trưởng xác nhận phần chưa rõ. Ở C, họ mở nguồn, giữ mục giao diện để xác nhận, duyệt phần đã rõ và thử hoàn tác; cần trợ giúp một lần. Trạng thái xác nhận cuối của từng option chưa được ghi nhận. Dữ liệu phiên Tuấn đã được đưa vào bảng tổng hợp. Nhóm cần hoàn thiện đối chiếu hành vi và chốt một Next Change cùng Still Unproven.
+Cả ba thành viên đã hoàn thành ba phiên thử độc lập với đúng ba người tham gia từ ngày 17 (`2A202603446`, `2A202603385`, `2A202603509`) và tổng hợp đối chiếu hành vi tại [Bảng tổng hợp nhóm](group-feedback-synthesis.md):
+- **Quy luật lặp lại (3/3 phiên):** Đều ngại công tự nhập tay ở Option A (`0/3` chọn A); đều từng hiểu nhầm bản nháp/đề xuất của AI (hoặc nút Lưu) là phân công đã chốt gửi nhóm; và chỉ chủ động mở nguồn ở mục có cảnh báo nổi bật, còn lại dễ chấp nhận luôn hạn do AI suy ra mà không kiểm tra căn cứ.
+- **Một Next Change chốt chung:** Giữ khung thẻ cá nhân gọn của **Option B** (kèm khung thu gọn hiển thị việc đồng đội có liên quan) và ghép cơ chế cảnh báo trùng lặp/chưa rõ người nhận của **Option C** — cho xác nhận nhanh 1 chạm các mục đã rõ, chỉ bắt duyệt kỹ mục có cảnh báo, đồng thời phân tách tường minh nhãn trạng thái (`Bản nháp AI` · `Chờ xác nhận` · `Đã chốt chung`).
+- **Still Unproven:** Trong cuộc họp thật 30–60 phút nhiều người, luồng lai này có đủ nhanh và vượt trội hơn thói quen dùng **NotebookLM** (phản chứng từ phiên Quốc) và có khiến người dùng tự kiểm tra lại các mốc hạn AI suy ra hay không.
 
 - [Phiếu của Nguyễn Văn Quốc](prototype-feedback-2A202603864.md)
 - [Phiếu của Đào Hồng Thắng](prototype-feedback-2A202604076.md)
